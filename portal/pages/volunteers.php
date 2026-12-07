@@ -49,7 +49,7 @@ mysqli_set_charset($db, 'utf8mb4');
 // ---------- 3. Settings ----------
 $upload_dir   = 'public/uploads/members/';   // photo folder
 $profile_page = 'index.php';                 // profile page
-$user_types   = array('General Member', 'Associate Member', 'Life Member', 'Volunteer Member');
+$user_types   = array('General Member', 'Executive Member', 'Life Member', 'Volunteer Member');
 
 if (empty($_SESSION['csrf'])) {
     $_SESSION['csrf'] = bin2hex(random_bytes(16));
@@ -266,7 +266,7 @@ function vol_cat_style($type)
 {
     $map = array(
         'General Member'   => array('badge' => 'bg-sky-50 text-sky-700',         'icon' => 'bg-sky-50 text-sky-600',         'ring' => 'ring-sky-500',     'fa' => 'fa-user-check'),
-        'Associate Member' => array('badge' => 'bg-violet-50 text-violet-700',   'icon' => 'bg-violet-50 text-violet-600',   'ring' => 'ring-violet-500',  'fa' => 'fa-user-gear'),
+        'Executive Member' => array('badge' => 'bg-violet-50 text-violet-700',   'icon' => 'bg-violet-50 text-violet-600',   'ring' => 'ring-violet-500',  'fa' => 'fa-user-gear'),
         'Life Member'      => array('badge' => 'bg-fuchsia-50 text-fuchsia-700', 'icon' => 'bg-fuchsia-50 text-fuchsia-600', 'ring' => 'ring-fuchsia-500', 'fa' => 'fa-crown'),
         'Volunteer Member' => array('badge' => 'bg-emerald-50 text-emerald-700', 'icon' => 'bg-emerald-50 text-emerald-600', 'ring' => 'ring-emerald-500', 'fa' => 'fa-hand-holding-heart'),
     );
