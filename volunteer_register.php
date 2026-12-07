@@ -342,8 +342,8 @@ if ($connection) {
                             <div class="w-12 h-12 rounded-xl bg-slate-100 group-has-[:checked]:bg-brand-500 text-slate-500 group-has-[:checked]:text-white flex items-center justify-center text-xl mb-2 transition-colors">
                                 <i class="fa-solid fa-user-gear"></i>
                             </div>
-                            <span class="text-sm font-bold text-slate-800 group-has-[:checked]:text-brand-700">Associate Member</span>
-                            <span class="text-xs text-slate-500">সহকারী সদস্য</span>
+                            <span class="text-sm font-bold text-slate-800 group-has-[:checked]:text-brand-700">Executive Member</span>
+                            <span class="text-xs text-slate-500">নির্বাহী সদস্য</span>
                         </label>
 
                         <label class="relative group flex flex-col items-center p-4 rounded-2xl border-2 border-slate-200 bg-white cursor-pointer hover:border-brand-500 hover:shadow-md transition-all has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50/40">
