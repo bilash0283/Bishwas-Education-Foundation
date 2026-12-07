@@ -18,7 +18,7 @@ if (!headers_sent()) { ob_start(); }
 if (session_status() === PHP_SESSION_NONE) { @session_start(); }
 
 // only admin and volunteers can visit
-if (!isset($_SESSION['user_type']) || !in_array($_SESSION['user_type'], array('Admin', 'Volunteer Member' , 'Executive Member'))) {
+if (!isset($_SESSION['user_type']) || !in_array($_SESSION['user_type'], array('Admin' , 'Executive Member'))) {
     if (!headers_sent()) {
         header('Location: index.php?page=dashboard');
     } else {

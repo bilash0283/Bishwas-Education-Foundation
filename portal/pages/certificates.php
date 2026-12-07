@@ -37,7 +37,7 @@ function cr_go($url)
 }
 
 // only admin and volunteers can visit
-if (!isset($_SESSION['user_type']) || !in_array($_SESSION['user_type'], array('Admin', 'Volunteer Member'))) {
+if (!isset($_SESSION['user_type']) || !in_array($_SESSION['user_type'], array('Admin','Executive Member'))) {
     cr_go('index.php?page=dashboard');
 }
 
