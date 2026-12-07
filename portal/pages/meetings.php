@@ -52,7 +52,7 @@ function mt_go($url)
     exit;
 }
 
-$TYPES = array('Admin', 'General Member', 'Associate Member', 'Life Member', 'Volunteer Member');
+$TYPES = array('Admin', 'General Member', 'Executive Member', 'Life Member', 'Volunteer Member');
 $STATUS = array(
     'Scheduled' => 'bg-sky-100 text-sky-700',
     'Ongoing' => 'bg-teal-100 text-teal-700',
@@ -164,7 +164,7 @@ if ($me > 0) {
         $utype = $ur[0];
     }
 }
-$isAdmin = ($utype === 'Admin');
+$isAdmin = ($utype === 'Admin' || $utype === 'Executive Member');
 
 if (!in_array($utype, $TYPES)) {
     echo '<section class="page-content max-w-xl mx-auto"><div class="p-6 bg-white rounded-2xl ring-1 ring-slate-200 text-center space-y-2"><i class="fa-solid fa-lock text-3xl text-slate-300"></i>
@@ -427,7 +427,7 @@ $nextM = date('Y-m', strtotime('+1 month', $first));
 $USERS = array();
 $EDITORS = array();
 if ($isAdmin) {
-    $USERS = mt_rows($db, "SELECT id, member_name, user_type FROM users WHERE user_type <> 'Admin' ORDER BY FIELD(user_type,'Volunteer Member','Life Member','Associate Member','General Member'), member_name");
+    $USERS = mt_rows($db, "SELECT id, member_name, user_type FROM users WHERE user_type <> 'Admin' ORDER BY FIELD(user_type,'Volunteer Member','Life Member','Executive Member','General Member'), member_name");
     $EDITORS = array_map('intval', array_column(mt_rows($db, "SELECT user_id FROM meeting_editors"), 'user_id'));
 }
 $inp = 'w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10';
