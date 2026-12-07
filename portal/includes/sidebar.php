@@ -162,7 +162,7 @@
     <?php } ?>
 
     <!-- Sidebar for General Member , Associate Member , Life Member ,   -->
-    <?php if(isset($_SESSION['user_type']) && $_SESSION['user_type'] === 'General Member' || $_SESSION['user_type'] === 'Associate Member' || $_SESSION['user_type'] === 'Life Member') { ?>
+    <?php if(isset($_SESSION['user_type']) && $_SESSION['user_type'] === 'General Member' || $_SESSION['user_type'] === 'Executive Member' || $_SESSION['user_type'] === 'Life Member') { ?>
         <div class="flex-1 overflow-y-auto mt-16 lg:mt-0 px-3 py-4 space-y-1 text-xs font-medium">
             <div class="px-3 py-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">Main Menu</div>
             
