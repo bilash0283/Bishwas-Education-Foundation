@@ -32,7 +32,7 @@ function nb_go($url) {
     exit;
 }
 
-$TYPES = array('Admin', 'General Member', 'Associate Member', 'Life Member', 'Volunteer Member');
+$TYPES = array('Admin', 'General Member', 'Executive Member', 'Life Member', 'Volunteer Member');
 $org = array(
     'name'    => isset($site_title) ? $site_title : '',
     'address' => isset($office_address) ? $office_address : '',
@@ -119,7 +119,7 @@ if ($me > 0) {
     $ur = $ures ? mysqli_fetch_row($ures) : null;
     if ($ur) { $utype = $ur[0]; }
 }
-$isAdmin = ($utype === 'Admin');
+$isAdmin = ($utype === 'Executive Member' || $utype === 'Admin');
 
 if (!in_array($utype, $TYPES)) {
     echo '<section class="page-content max-w-xl mx-auto"><div class="p-6 bg-white rounded-2xl ring-1 ring-slate-200 text-center space-y-2"><i class="fa-solid fa-lock text-3xl text-slate-300"></i>
@@ -297,9 +297,10 @@ foreach ($notices as $i => $row) {
 
 $USERS = array(); $EDITORS = array();
 if ($isAdmin) {
-    $USERS = nb_rows($db, "SELECT id, member_name, user_type FROM users WHERE user_type <> 'Admin' ORDER BY FIELD(user_type,'Volunteer Member','Life Member','Associate Member','General Member'), member_name");
+    $USERS = nb_rows($db, "SELECT id, member_name, user_type FROM users WHERE user_type <> 'Admin' ORDER BY FIELD(user_type,'Volunteer Member','Life Member','Executive Member','General Member'), member_name");
     $EDITORS = array_map('intval', array_column(nb_rows($db, "SELECT user_id FROM notice_editors"), 'user_id'));
 }
+
 $PR = array('Normal' => array('bg-slate-100 text-slate-600', 'border-slate-300'), 'Important' => array('bg-amber-100 text-amber-700', 'border-amber-400'), 'Urgent' => array('bg-rose-100 text-rose-700', 'border-rose-500'));
 $inp = 'w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10';
 $lbl = 'block text-[11px] font-bold uppercase text-slate-500 mb-1';
