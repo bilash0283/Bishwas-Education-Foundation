@@ -23,9 +23,9 @@ if (session_status() === PHP_SESSION_NONE) {
     @session_start();
 }
 
-// ---------- 1. Admin check ----------
+// ---------- 1. Admin or Executive Member check ----------
 $current_type = isset($_SESSION['user_type']) ? $_SESSION['user_type'] : '';
-if ($current_type !== 'Admin') {
+if ($current_type !== 'Admin' && $current_type !== 'Executive Member') {
     if (!headers_sent()) {
         header('Location: index.php?page=dashboard');
     } else {
