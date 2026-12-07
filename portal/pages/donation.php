@@ -211,8 +211,8 @@ if (!function_exists('don_upload_receipt')) {
    ACCESS CHECK + DATABASE
 ===================================================================== */
 
-// only admin can visit
-if (!isset($_SESSION['user_type']) || !in_array($_SESSION['user_type'], array('Admin'))) {
+// only admin or Executive Member can visit
+if (!isset($_SESSION['user_type']) || !in_array($_SESSION['user_type'], array('Admin', 'Executive Member'))) {
     go_to('index.php?page=dashboard');
 }
 
