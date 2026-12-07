@@ -189,7 +189,9 @@ if ($me > 0) {
 }
 $isAdmin = ($utype === 'Admin');
 $isVol = ($utype === 'Volunteer Member');
-if (!$isAdmin && !($isVol && $me > 0)) {
+$isExec = ($utype === 'Executive Member');
+
+if (!$isAdmin && !($isVol && $me > 0) && !($isExec && $me > 0)) {
     echo '<section class="page-content max-w-xl mx-auto"><div class="p-6 bg-white rounded-2xl ring-1 ring-slate-200 text-center space-y-2"><i class="fa-solid fa-lock text-3xl text-slate-300"></i>
           <h3 class="font-bold text-slate-800">Access Restricted</h3><p class="text-xs text-slate-500">Only Admin and Volunteer members can open Contact Messages. / শুধু অ্যাডমিন ও ভলান্টিয়ার এই পেজ দেখতে পারবেন।</p></div></section>';
     return;
