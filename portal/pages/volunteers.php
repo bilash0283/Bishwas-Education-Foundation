@@ -2,6 +2,9 @@
 /*
  * VOLUNTEERS PAGE - PHP 7.2 compatible, beginner friendly version
  *
+ * !!! AGE EI SQL TA phpMyAdmin-e EKBAR RUN KORUN (designation column) !!!
+ * ALTER TABLE users ADD designation VARCHAR(100) NOT NULL DEFAULT '' AFTER mobile_no;
+ *
  * Live server-e data na dekhanor main karon ebong fix:
  * 1. mysqli_stmt_get_result()  -> live server-e mysqlnd na thakle ei function kaj kore na,
  *                                 tai list/stat/edit kichui ashto na. Ekhon db_select() helper use kora hoyeche.
@@ -187,7 +190,7 @@ function vol_where($q, $type, $status, &$types, &$params)
     return $w;
 }
 
-// Kono column onujayi group kore count dey (jemon user_type bা status)
+// Kono column onujayi group kore count dey (jemon user_type ba status)
 function vol_group($db, $col, $q, $type, $status)
 {
     $t = '';
@@ -297,6 +300,11 @@ function vol_row($r, $dir, $profile_page)
         $approve = '<button type="button" data-act="approve" data-id="' . (int) $r['id'] . '" title="Approve" class="p-1.5 text-slate-400 hover:text-emerald-600"><i class="fa-solid fa-circle-check"></i></button>';
     }
 
+    // Designation optional, faka thakle "-" dekhabe
+    $designation = ($r['designation'] != '')
+        ? h($r['designation'])
+        : '<span class="text-slate-300">—</span>';
+
     $style = vol_cat_style($r['user_type']);
 
     return '<tr class="hover:bg-slate-50/80">
@@ -305,6 +313,7 @@ function vol_row($r, $dir, $profile_page)
         <span class="block text-[10px] text-slate-400 truncate">' . h($r['email']) . '</span></div></div></td>
       <td class="p-4"><span class="px-2.5 py-1 rounded-md font-bold text-[10px] ' . $style['badge'] . '">' . h($r['user_type']) . '</span></td>
       <td class="p-4">+88' . h($r['mobile_no']) . '</td>
+      <td class="p-4">' . $designation . '</td>
       <td class="p-4">' . $status . '</td>
       <td class="p-4 text-right"><div class="flex items-center justify-end gap-1">' . $approve . '
         <button type="button" data-act="edit" data-id="' . (int) $r['id'] . '" title="Edit" class="p-1.5 text-slate-400 hover:text-sky-600"><i class="fa-solid fa-pen-to-square"></i></button>
@@ -402,7 +411,7 @@ if ($act !== '') {
         $listParams[] = $offset;
         $rows = db_select(
             $db,
-            "SELECT id, photo, member_name, email, mobile_no, user_type, status
+            "SELECT id, photo, member_name, email, mobile_no, designation, user_type, status
              FROM users $where ORDER BY id DESC LIMIT ? OFFSET ?",
             $types . 'ii',
             $listParams
@@ -413,7 +422,7 @@ if ($act !== '') {
             $html .= vol_row($r, $upload_dir, $profile_page);
         }
         if ($html === '') {
-            $html = '<tr><td colspan="5" class="p-6 text-center text-slate-400">কোনো ডাটা পাওয়া যায়নি।</td></tr>';
+            $html = '<tr><td colspan="6" class="p-6 text-center text-slate-400">কোনো ডাটা পাওয়া যায়নি।</td></tr>';
         }
 
         vol_json(array(
@@ -476,14 +485,16 @@ if ($act !== '') {
     /* ----- SAVE (add + edit) ----- */
     if ($act === 'save') {
         $id   = isset($_POST['id']) ? (int) $_POST['id'] : 0;
+        // NOTE: ei order ta niche INSERT/UPDATE query-r column order-er sathe mil thakte hobe
         $keys = array('member_name', 'mother_name', 'father_husband_name', 'dob', 'gender', 'id_type', 'id_number',
-                      'qualification', 'mobile_no', 'email', 'present_address', 'permanent_address', 'other_info', 'user_type');
+                      'qualification', 'mobile_no', 'designation', 'email', 'present_address', 'permanent_address', 'other_info', 'user_type');
 
         $f = array();
         foreach ($keys as $k) {
             $f[$k] = trim(isset($_POST[$k]) ? $_POST[$k] : '');
         }
 
+        // designation ekhane nei, tai eta optional
         $required = array('member_name', 'mother_name', 'father_husband_name', 'dob', 'gender', 'id_type',
                           'id_number', 'mobile_no', 'present_address', 'permanent_address', 'user_type');
         foreach ($required as $k) {
@@ -493,6 +504,9 @@ if ($act !== '') {
         }
         if (!preg_match('/^[0-9]{11}$/', $f['mobile_no'])) {
             vol_json(array('ok' => false, 'msg' => 'মোবাইল নম্বর ১১ ডিজিটের হতে হবে।'));
+        }
+        if (mb_strlen($f['designation'], 'UTF-8') > 100) {
+            vol_json(array('ok' => false, 'msg' => 'Designation সর্বোচ্চ ১০০ অক্ষরের হতে পারবে।'));
         }
         if ($f['email'] !== '' && !filter_var($f['email'], FILTER_VALIDATE_EMAIL)) {
             vol_json(array('ok' => false, 'msg' => 'সঠিক ইমেইল দিন।'));
@@ -528,8 +542,8 @@ if ($act !== '') {
             $ok = db_execute(
                 $db,
                 "UPDATE users SET photo=?, member_name=?, mother_name=?, father_husband_name=?, dob=?, gender=?, id_type=?, id_number=?,
-                    qualification=?, mobile_no=?, email=?, present_address=?, permanent_address=?, other_info=?, user_type=? WHERE id=?",
-                str_repeat('s', 15) . 'i',
+                    qualification=?, mobile_no=?, designation=?, email=?, present_address=?, permanent_address=?, other_info=?, user_type=? WHERE id=?",
+                str_repeat('s', 16) . 'i',
                 $vals
             );
 
@@ -549,9 +563,9 @@ if ($act !== '') {
         $ok = db_execute(
             $db,
             "INSERT INTO users (photo, member_name, mother_name, father_husband_name, dob, gender, id_type, id_number,
-                qualification, mobile_no, email, present_address, permanent_address, other_info, user_type, status, password)
-             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            str_repeat('s', 17),
+                qualification, mobile_no, designation, email, present_address, permanent_address, other_info, user_type, status, password)
+             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            str_repeat('s', 18),
             $vals
         );
 
@@ -662,12 +676,13 @@ $lbl = 'block text-xs font-bold uppercase text-slate-500 mb-1';
                         <th class="p-4">Applicant / Member</th>
                         <th class="p-4">Category</th>
                         <th class="p-4">Contact</th>
+                        <th class="p-4">Designation</th>
                         <th class="p-4">Status</th>
                         <th class="p-4 text-right">Actions</th>
                     </tr>
                 </thead>
                 <tbody id="volBody" class="divide-y divide-slate-100">
-                    <tr><td colspan="5" class="p-6 text-center text-slate-400">Loading...</td></tr>
+                    <tr><td colspan="6" class="p-6 text-center text-slate-400">Loading...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -724,6 +739,7 @@ $lbl = 'block text-xs font-bold uppercase text-slate-500 mb-1';
                     </select></div>
                 <div><label class="<?php echo $lbl; ?>">ID Number *</label><input type="text" name="id_number" id="f_id_number" required class="<?php echo $inp; ?>"></div>
                 <div><label class="<?php echo $lbl; ?>">Phone Number *</label><input type="text" name="mobile_no" id="f_mobile_no" required pattern="[0-9]{11}" maxlength="11" placeholder="01XXXXXXXXX" class="<?php echo $inp; ?>"></div>
+                <div><label class="<?php echo $lbl; ?>">Designation (Optional)</label><input type="text" name="designation" id="f_designation" maxlength="100" placeholder="e.g. President, Secretary" class="<?php echo $inp; ?>"></div>
                 <div><label class="<?php echo $lbl; ?>">Email</label><input type="email" name="email" id="f_email" class="<?php echo $inp; ?>"></div>
                 <div><label class="<?php echo $lbl; ?>">Category / Role *</label>
                     <select name="user_type" id="f_user_type" required class="<?php echo $inp; ?>">
@@ -826,7 +842,7 @@ $lbl = 'block text-xs font-bold uppercase text-slate-500 mb-1';
                 c.classList.toggle('hidden', !d.filtered);
                 c.classList.toggle('flex', d.filtered);
             })
-            .catch(function () { $('volBody').innerHTML = '<tr><td colspan="5" class="p-6 text-center text-rose-500">Load করা যায়নি।</td></tr>'; });
+            .catch(function () { $('volBody').innerHTML = '<tr><td colspan="6" class="p-6 text-center text-rose-500">Load করা যায়নি।</td></tr>'; });
     }
 
     $('fSearch').addEventListener('input', function () {
@@ -879,7 +895,7 @@ $lbl = 'block text-xs font-bold uppercase text-slate-500 mb-1';
 
     /* ---------- ADD / EDIT FORM ---------- */
     var fields = ['member_name', 'mother_name', 'father_husband_name', 'dob', 'gender', 'id_type', 'id_number',
-                  'qualification', 'mobile_no', 'email', 'present_address', 'permanent_address', 'other_info', 'user_type'];
+                  'qualification', 'mobile_no', 'designation', 'email', 'present_address', 'permanent_address', 'other_info', 'user_type'];
 
     function setPreview(src) {
         $('f_prev').classList.toggle('hidden', !src);
