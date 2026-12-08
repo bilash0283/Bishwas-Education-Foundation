@@ -193,6 +193,9 @@ $back_page  = 'index.php?page=volunteers';
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 $u  = db_select_one($connection, "SELECT * FROM users WHERE id = ? LIMIT 1", 'i', array($id));
 
+// Designation (optional). Faka thakle kothao dekhabe na
+$designation = ($u && isset($u['designation'])) ? trim((string) $u['designation']) : '';
+
 // ---------- 7. Ke edit korte parbe? ----------
 // Admin = je kono profile, baki = shudhu nijer profile
 $me = (int) $_SESSION['user_id'];
@@ -207,7 +210,7 @@ if ($me > 0) {
 
 $isAdmin    = ($utype === 'Admin');
 $canEdit    = ($u && ($isAdmin || ($me > 0 && $me === (int) $u['id'])));
-$user_types = array('Admin', 'General Member', 'Associate Member', 'Life Member', 'Volunteer Member');
+$user_types = array('Admin', 'General Member', 'Executive Member', 'Associate Member', 'Life Member', 'Volunteer Member');
 
 // ---------- 8. PROFILE UPDATE (POST) ----------
 if ($u && $_SERVER['REQUEST_METHOD'] === 'POST'
@@ -511,7 +514,17 @@ $lbl = 'block text-[11px] font-bold uppercase text-slate-500 mb-1';
                 <?php } ?>
 
                 <div class="text-center sm:text-left space-y-3 min-w-0">
-                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight break-words"><?= h($u['member_name']) ?></h1>
+                    <div class="space-y-2">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight break-words"><?= h($u['member_name']) ?></h1>
+
+                        <?php if ($designation !== '') { ?>
+                            <!-- Designation (উপরে) -->
+                            <div class="inline-flex max-w-full items-center gap-2 px-3.5 py-1.5 rounded-lg bg-amber-400/15 border border-amber-300/40 text-amber-200 text-sm font-bold tracking-wide">
+                                <i class="fa-solid fa-award text-amber-300"></i>
+                                <span class="break-words min-w-0"><?= h($designation) ?></span>
+                            </div>
+                        <?php } ?>
+                    </div>
 
                     <div class="flex flex-wrap justify-center sm:justify-start gap-2">
                         <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold"><?= h($u['user_type']) ?></span>
@@ -558,6 +571,19 @@ $lbl = 'block text-[11px] font-bold uppercase text-slate-500 mb-1';
             </span>
             <h2 class="text-base font-bold text-slate-900">Personal Details / ব্যক্তিগত তথ্য</h2>
         </div>
+
+        <?php if ($designation !== '') { ?>
+            <!-- Designation (নিচে) -->
+            <div class="flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-white border border-emerald-200 [print-color-adjust:exact] [-webkit-print-color-adjust:exact]">
+                <span class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+                    <i class="fa-solid fa-award"></i>
+                </span>
+                <div class="min-w-0">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Designation / পদবি</p>
+                    <p class="text-lg font-extrabold text-slate-900 mt-0.5 break-words"><?= h($designation) ?></p>
+                </div>
+            </div>
+        <?php } ?>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <?php
