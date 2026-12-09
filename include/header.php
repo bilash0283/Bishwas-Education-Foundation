@@ -33,6 +33,49 @@ $donate_btn_text = $data['donate_btn_text'] ?? $default_donate_btn_text;
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css">
+
+    <!-- seo  -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="বিশ্বাস এডুকেশন ফাউন্ডেশন একটি অলাভজনক ও অরাজনৈতিক মানবসেবামূলক প্রতিষ্ঠান। সুবিধাবঞ্চিত শিশুদের শিক্ষা, কুরআন শিক্ষা, বৃক্ষরোপণ, জরুরি ত্রাণ ও যাকাত কার্যক্রমে অংশ নিন।">
+    <meta name="author" content="Bishwas Education Foundation">
+    <meta name="publisher" content="Bishwas Education Foundation">
+    <meta name="application-name" content="Bishwas Education Foundation">
+    <meta name="language" content="Bengali">
+    <meta name="theme-color" content="#0b7a4b">
+
+    <!-- Search Engine Indexing -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://bishwas.org/">
+    <link rel="alternate" hreflang="bn-BD" href="https://bishwas.org/">
+    <link rel="alternate" hreflang="x-default" href="https://bishwas.org/">
+
+    <!-- Geographic SEO -->
+    <meta name="geo.region" content="BD">
+    <meta name="geo.placename" content="Bangladesh">
+
+    <!-- Open Graph SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="বিশ্বাস এডুকেশন ফাউন্ডেশন">
+    <meta property="og:title" content="বিশ্বাস এডুকেশন ফাউন্ডেশন | জনস্বার্থে, বিশ্বাস ও আস্থার সাথে">
+    <meta property="og:description" content="শিক্ষা, কুরআন শিক্ষা, বৃক্ষরোপণ, যাকাত ও মানবসেবামূলক কার্যক্রমে আমাদের সাথে যুক্ত হোন। আপনার অনুদান হতে পারে কারও নতুন জীবনের আশার আলো।">
+    <meta property="og:url" content="https://bishwas.org/">
+    <meta property="og:locale" content="bn_BD">
+    <meta property="og:image" content="https://bishwas.org/public/assets/logo_1788594970.png">
+    <meta property="og:image:alt" content="Bishwas Education Foundation">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter / X SEO -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="বিশ্বাস এডুকেশন ফাউন্ডেশন">
+    <meta name="twitter:description" content="মানবসেবা, শিক্ষা ও কল্যাণমূলক কার্যক্রমে বিশ্বাস এডুকেশন ফাউন্ডেশনের সাথে যুক্ত হোন।">
+    <meta name="twitter:image" content="https://bishwas.org/public/assets/logo_1788594970.png">
+    <meta name="twitter:image:alt" content="Bishwas Education Foundation Logo">
+
 </head>
 
 <body class="bg-gray-50 text-gray-800 scroll-smooth">
