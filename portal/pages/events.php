@@ -38,7 +38,7 @@ if (!@mysqli_set_charset($db, "utf8mb4")) { @mysqli_set_charset($db, "utf8"); }
    ========================================================== */
 $event_dir  = 'public/uploads/events/';     // ইভেন্টের ছবির ফোল্ডার
 $member_dir = 'public/uploads/members/';    // মেম্বারের ছবির ফোল্ডার
-$vol_types  = ['Volunteer Member', 'Volunteer'];   // কোন user_type volunteer ধরা হবে
+$vol_types  = ['Executive Member', 'Executive'];   // কোন user_type volunteer ধরা হবে
 $categories = ['Medical Camp', 'Education', 'Food Distribution', 'Fundraising', 'Awareness', 'Training', 'Relief', 'Other'];
 $statuses   = ['Upcoming', 'Ongoing', 'Completed', 'Cancelled'];
 $per_opts   = [6, 12, 24, 48];              // প্রতি পেজে কয়টা কার্ড
@@ -58,7 +58,7 @@ if ($me > 0) {
         if ($ur) { $utype = $ur[0]; }
     }
 }
-$isAdmin   = ($utype === 'Admin');
+$isAdmin   = ($utype === 'Admin' || $utype === 'Executive Member');
 $isVol     = in_array($utype, $vol_types, true);
 $canCreate = $isAdmin;               // নতুন ইভেন্ট: শুধু Admin
 $canEdit   = ($isAdmin || $isVol);   // এডিট: Admin + Volunteer

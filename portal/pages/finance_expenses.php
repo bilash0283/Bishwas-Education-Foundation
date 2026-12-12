@@ -9,7 +9,7 @@
  * 4. global $CATS / $statuses  -> exp_cats() / exp_statuses() function theke ane.
  * 5. Query fail hole silent    -> exp_rows()/exp_exec() duitai error hole Exception dey.
  * 6. $db                       -> 'global $db'.
- * 7. exp_row()                 -> $is_admin session theke ane, toggle/delete server-e-o Admin chhara block.
+ * 7. exp_row()                 -> permission session theke ane, server-e-o block.
  *
  * NOTUN FIX (ei version):
  * 8.  AJAX JSON er age/pore kono extra output (BOM, warning, header.php er echo) thakle ager code-e JS r.json()
@@ -20,6 +20,11 @@
  * 11. mysqli_set_charset('utf8mb4') fail hole 'utf8' fallback (purono MySQL).
  * 12. CSRF token header na ashle (server header strip korle) POST field theke-o neya hoy.
  * 13. mysqli_stmt_execute() fail hole ager SELECT-e silent empty ashto, ekhon error message dekha jay.
+ *
+ * PERMISSION:
+ *   Admin            -> view, add, edit, status, delete
+ *   Executive Member -> view, add, edit, status   (delete parbe na)
+ *   Onno sob user    -> shudhu view / print
  *
  * IMPORTANT: File ta "UTF-8 (without BOM)" encoding-e save korben.
  */
@@ -385,8 +390,8 @@ function exp_url($dir, $f)
     return ($f != '' && is_file($dir . basename($f))) ? $dir . $f : '';
 }
 
-// Table-er ekta row-er HTML. $is_admin = true hole toggle + delete button dekhabe
-function exp_row($r, $rd, $is_admin = false)
+// Table-er ekta row-er HTML. $can_edit = status + edit button, $is_admin = delete button
+function exp_row($r, $rd, $is_admin = false, $can_edit = false)
 {
     $cs = exp_cat($r['category']);
     $done = ($r['status'] === 'Complete');
@@ -408,14 +413,21 @@ function exp_row($r, $rd, $is_admin = false)
 
     $id = (int) $r['id'];
 
-    // Shudhu Admin-er jonno button
     $toggle_btn = '';
+    $edit_btn = '';
     $delete_btn = '';
-    if ($is_admin) {
+
+    // Admin o Executive Member
+    if ($can_edit) {
         $toggle_btn = '<button type="button" data-act="toggle" data-id="' . $id . '" title="' . ($done ? 'Mark Pending' : 'Mark Complete')
             . '" class="p-1.5 ' . ($done ? 'text-emerald-500 hover:text-amber-600' : 'text-slate-400 hover:text-emerald-600')
             . '"><i class="fa-solid ' . ($done ? 'fa-circle-check' : 'fa-hourglass-half') . '"></i></button>';
 
+        $edit_btn = '<button type="button" data-act="edit" data-id="' . $id . '" title="Edit" class="p-1.5 text-slate-400 hover:text-emerald-600"><i class="fa-solid fa-pen"></i></button>';
+    }
+
+    // Shudhu Admin
+    if ($is_admin) {
         $delete_btn = '<button type="button" data-act="delete" data-id="' . $id . '" data-name="' . h($r['title'])
             . '" title="Delete" class="p-1.5 text-slate-400 hover:text-rose-600"><i class="fa-solid fa-trash"></i></button>';
     }
@@ -431,9 +443,7 @@ function exp_row($r, $rd, $is_admin = false)
       <td class="p-4"><span class="px-2.5 py-1 rounded-md font-bold text-[10px] ' . ($done ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700') . '">' . h($r['status']) . '</span></td>
       <td class="p-4 text-right whitespace-nowrap">
         <button type="button" data-act="view" data-id="' . $id . '" title="View" class="p-1.5 text-slate-400 hover:text-sky-600"><i class="fa-solid fa-eye"></i></button>
-        ' . $toggle_btn . '
-        <button type="button" data-act="edit" data-id="' . $id . '" title="Edit" class="p-1.5 text-slate-400 hover:text-emerald-600"><i class="fa-solid fa-pen"></i></button>
-        ' . $delete_btn . '
+        ' . $toggle_btn . $edit_btn . $delete_btn . '
       </td>
     </tr>';
 }
@@ -514,15 +524,21 @@ function exp_field($k, $d, $inp, $lbl)
    ACCESS CHECK + DATABASE
    ========================================================== */
 $user_type = isset($_SESSION['user_type']) ? $_SESSION['user_type'] : '';
-$is_admin = ($user_type === 'Admin');
+$is_admin = ($user_type === 'Admin');                                    // delete
+$can_edit = in_array($user_type, array('Admin', 'Executive Member'));    // add, edit, status
 $act = isset($_GET['act']) ? $_GET['act'] : '';
 
-// only admin and volunteers can visit
-if (!in_array($user_type, array('Admin', 'Volunteer Member'))) {
+// login chhara keu dhukte parbe na
+if ($user_type === '') {
     if ($act !== '') {
         exp_json(array('ok' => false, 'msg' => 'Access denied.'));
     }
     go_to('index.php?page=dashboard');
+}
+
+// view-only user der jonno server-e-o block
+if (!$can_edit && in_array($act, array('save', 'toggle', 'delete', 'get', 'rget', 'recs'))) {
+    exp_json(array('ok' => false, 'msg' => 'আপনার শুধু দেখার অনুমতি আছে।'));
 }
 
 global $db;
@@ -592,7 +608,7 @@ if ($act !== '') {
 
             $html = '';
             foreach ($rows as $r) {
-                $html .= exp_row($r, $rec_dir, $is_admin);
+                $html .= exp_row($r, $rec_dir, $is_admin, $can_edit);
             }
             if ($html === '') {
                 $html = '<tr><td colspan="5" class="p-10 text-center text-slate-400"><i class="fa-solid fa-receipt text-3xl mb-2"></i><p>কোনো খরচের রেকর্ড পাওয়া যায়নি।</p></td></tr>';
@@ -676,10 +692,10 @@ if ($act !== '') {
             exp_json(array('ok' => false, 'msg' => 'Invalid request.'));
         }
 
-        /* ----- TOGGLE STATUS (shudhu Admin) ----- */
+        /* ----- TOGGLE STATUS (Admin + Executive Member) ----- */
         if ($act === 'toggle') {
-            if (!$is_admin) {
-                exp_json(array('ok' => false, 'msg' => 'শুধু Admin এই কাজ করতে পারবে।'));
+            if (!$can_edit) {
+                exp_json(array('ok' => false, 'msg' => 'আপনার এই কাজের অনুমতি নেই।'));
             }
             $tid = isset($_POST['id']) ? (int) $_POST['id'] : 0;
             exp_exec($db, "UPDATE expenses SET status = IF(status = 'Pending', 'Complete', 'Pending') WHERE id = ?", 'i', array($tid));
@@ -706,6 +722,9 @@ if ($act !== '') {
 
         /* ----- SAVE (add + edit, recipient soho) ----- */
         if ($act === 'save') {
+            if (!$can_edit) {
+                exp_json(array('ok' => false, 'msg' => 'আপনার এই কাজের অনুমতি নেই।'));
+            }
             $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
 
             $e = array();
@@ -937,7 +956,10 @@ $ACTS = array();
 $RECS = array();
 try {
     $ACTS = exp_rows($db, 'SELECT id, title, status FROM activities ORDER BY id DESC');
-    $RECS = exp_rows($db, 'SELECT id, member_name, serial_no, mobile_no FROM service_recipients ORDER BY id DESC');
+    // recipient list shudhu add/edit korte parle lagbe
+    if ($can_edit) {
+        $RECS = exp_rows($db, 'SELECT id, member_name, serial_no, mobile_no FROM service_recipients ORDER BY id DESC');
+    }
 } catch (Exception $ex) {
     // table na thakle page crash korbe na
 }
@@ -967,9 +989,11 @@ $org_data = array(
             <h2 class="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">Service Recipients</h2>
             <p class="text-xs text-slate-500 mt-0.5">Record expenses for activities and service recipients.</p>
         </div>
-        <button type="button" onclick="expOpenForm()" class="px-4 py-3 sm:py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2">
-            <i class="fa-solid fa-plus"></i> Add New
-        </button>
+        <?php if ($can_edit) { ?>
+            <button type="button" onclick="expOpenForm()" class="px-4 py-3 sm:py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-plus"></i> Add New
+            </button>
+        <?php } ?>
     </div>
 
     <!-- Totals -->
@@ -1210,7 +1234,7 @@ $org_data = array(
 
 <script>
 (function () {
-    var IS_ADMIN = <?php echo $is_admin ? 'true' : 'false'; ?>;
+    var CAN_EDIT = <?php echo $can_edit ? 'true' : 'false'; ?>;
     var CSRF = <?php echo exp_js($_SESSION['csrf'], '""'); ?>;
     var state = <?php echo exp_js($saved, '{}'); ?>;
     var ACTS = <?php echo exp_js($ACTS, '[]'); ?>;
@@ -1433,9 +1457,9 @@ $org_data = array(
             viewId = d.e.id; viewNo = d.e.voucher_no;
             $('expVoucher').innerHTML = buildVoucher(d);
             var done = d.e.status === 'Complete';
-            $('vToggle').classList.toggle('hidden', !IS_ADMIN);   // Shudhu Admin Status toggle korte pare
             $('vToggle').innerHTML = done ? '<i class="fa-solid fa-hourglass-half mr-1"></i>Mark Pending' : '<i class="fa-solid fa-circle-check mr-1"></i>Mark Complete';
-            $('vToggle').className = 'px-4 py-2.5 rounded-xl text-xs font-semibold ' + (done ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100') + (IS_ADMIN ? '' : ' hidden');
+            $('vToggle').className = 'px-4 py-2.5 rounded-xl text-xs font-semibold ' + (done ? 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100' : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100') + (CAN_EDIT ? '' : ' hidden');
+            $('vEdit').classList.toggle('hidden', !CAN_EDIT);
             expModal('expViewModal', true);
         }).catch(function (err) { toast(err.message, false); });
     };
@@ -1517,6 +1541,7 @@ $org_data = array(
     /* ---------- FORM: open ---------- */
     var xf = ['title', 'category', 'amount', 'expense_date', 'status', 'payment_method', 'transaction_id', 'paid_to', 'description'];
     window.expOpenForm = function (id) {
+        if (!CAN_EDIT) { return; }   // view-only user
         $('expForm').reset(); $('x_id').value = 0; setImg('x_prev', 'x_prevIcon', ''); clearRec(); $('x_recSearch').value = '';
         $('x_removeWrap').classList.add('hidden'); $('x_removeWrap').classList.remove('flex');
         $('expFormTitle').textContent = 'Add Expense';
