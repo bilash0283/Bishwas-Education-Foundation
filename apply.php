@@ -123,6 +123,8 @@ function old($field) {
 $success_id = isset($_GET['success']) && is_string($_GET['success']) ? (int) $_GET['success'] : 0;
 
 $img = form_images();
+
+ $form_file = 'public/assets/forms/hifz-abedon-form.pdf';
 ?>
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
 
@@ -168,6 +170,14 @@ $img = form_images();
 
 <div class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
     <div class="max-w-3xl w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
+        <!-- download button hear  -->
+         <a href="<?= htmlspecialchars($form_file) ?>"
+            download="আবেদন-ফর্ম.pdf"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition">
+                <i class="fa-solid fa-download"></i>
+            <span>ফর্ম ডাউনলোড করুন</span>
+        </a>
+
         <form id="afForm" class="af" action="apply.php" method="post">
             <div class="af-body">
                 <div class="af-head">
