@@ -433,6 +433,53 @@
         </div>
     </section>
 
+    <!-- Upcoming Events Section -->
+    <?php
+        $form_file = 'public/assets/forms/hifz-abedon-form.pdf';
+        $apply_url = 'https://example.com/apply';
+    ?>
+    <section id="events" class="py-20 lg:px-10 px-4 bg-emerald-50">
+        <div class="container mx-auto px-4">
+            <!-- সেকশন হেডার -->
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900">আমাদের আসন্ন আয়োজনসমূহ</h2>
+                <div class="h-1 w-20 bg-emerald-600 mx-auto rounded"></div>
+                <p class="text-gray-600">আমাদের আগামী অনুষ্ঠান ও প্রতিযোগিতায় অংশ নিতে আজই আবেদন করুন।</p>
+            </div>
+
+            <!-- ইভেন্ট কার্ড -->
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-xl transition-all duration-300 p-6 md:p-10 text-center space-y-5">
+                <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full">আবেদন ফর্ম</span>
+
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-900 leading-snug">
+                    এ.এস.এম আব্দুল্লাহ বিশ্বাস হিফজুল কুরআন প্রতিযোগিতা ও পাগড়ী প্রদান অনুষ্ঠান’২৭
+                </h3>
+
+                <p class="text-gray-600">
+                    আয়োজনে: আল-কুরআন শিক্ষা কেন্দ্র ও গবেষণাগার, মৈশালা, পাংশা, রাজবাড়ী<br>
+                    সহযোগিতায়: বিশ্বাস ফাউন্ডেশন
+                </p>
+
+                <!-- বাটন -->
+                <div class="flex flex-col sm:flex-row justify-center gap-4 pt-3">
+                    <a href="<?= htmlspecialchars($form_file) ?>"
+                    download="আবেদন-ফর্ম.pdf"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition">
+                        <i class="fa-solid fa-download"></i>
+                        <span>ফর্ম ডাউনলোড করুন</span>
+                    </a>
+
+                    <a href="<?= htmlspecialchars($apply_url) ?>"
+                    target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border-2 border-emerald-600 text-emerald-700 font-bold hover:bg-emerald-600 hover:text-white transition">
+                        <span>অনলাইনে আবেদন করুন</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Us -->
     <section id="contact" class="py-20 lg:px-10 px-4 bg-white">
         <div class="container mx-auto px-4">
