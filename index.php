@@ -436,7 +436,7 @@
     <!-- Upcoming Events Section -->
     <?php
         $form_file = 'public/assets/forms/hifz-abedon-form.pdf';
-        $apply_url = 'https://example.com/apply';
+        $apply_url = 'apply.php';
     ?>
     <section id="events" class="py-20 lg:px-10 px-4 bg-emerald-50">
         <div class="container mx-auto px-4">
