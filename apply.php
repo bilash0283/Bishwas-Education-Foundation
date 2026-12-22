@@ -166,17 +166,68 @@ $img = form_images();
 .af-card h3{font-size:24px;font-weight:600;color:#065f46;margin:0 0 6px}
 @keyframes af-pop{from{transform:scale(.8);opacity:0}}
 @keyframes af-draw{to{stroke-dashoffset:0}}
+/* ===== ডাউনলোড বার ===== */
+.af-dl{display:flex;align-items:center;gap:14px;margin:16px 16px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(120deg,#063b2e,#047857);color:#fff;font-family:'Hind Siliguri',sans-serif;box-shadow:0 8px 20px rgba(4,120,87,.25)}
+.af-dl-icon{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
+.af-dl-text{flex:1;min-width:0}
+.af-dl-text strong{display:block;font-size:17px;font-weight:600;line-height:1.35}
+.af-dl-text span{display:block;font-size:13px;color:#c7f0de;line-height:1.4}
+.af-dl-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:99px;background:#fff;color:#065f46;font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.af-dl-btn:hover{background:#ffe27a;transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.af-dl-btn:focus-visible{outline:3px solid #ffe27a;outline-offset:2px}
+.af-dl-btn:hover svg{animation:af-bounce .6s ease infinite alternate}
+@keyframes af-bounce{to{transform:translateY(3px)}}
+
+/* ===== মোবাইল ===== */
+@media (max-width:640px){
+  .af-page{padding:8px!important}
+  .af-page > div{border-radius:18px!important}
+  .af-dl{flex-wrap:wrap;margin:10px 10px 0;padding:14px}
+  .af-dl-btn{width:100%}
+  .af-card{padding:26px 18px}
+}
+@container (max-width:560px){
+  .af-body{padding:16px 14px 0}
+  .af-head{margin:0 -6px}
+  .af-head img[src]{margin-left:auto;margin-right:auto}
+  .af-head img:nth-of-type(1){width:66cqw!important}
+  .af-head img:nth-of-type(2){width:100%!important}
+  .af-head img:nth-of-type(3){width:42cqw!important}
+  .af-head img:nth-of-type(4){width:58cqw!important;margin-top:12px!important}
+  .af-address{font-size:15px;margin:4px 0 10px}
+  .af-fields{margin-top:16px}
+  .af-mark{width:74cqw}
+  .af-box{flex-direction:column;align-items:stretch;gap:0;padding:8px 12px 4px;border-radius:12px;margin-bottom:10px}
+  .af-label{white-space:normal;font-size:15px}
+  .af-label small{font-size:12px}
+  .af input{flex:none;width:100%;font-size:16px;min-height:40px}
+  .af input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
+  .af-bottom{gap:20px;margin-top:20px}
+  .af-line{flex-direction:column;align-items:stretch;gap:0;margin-bottom:12px;font-size:15px}
+  .af-line span{white-space:normal}
+  .af-sign{font-size:15px}
+  .af-logo{width:36cqw;margin-top:16px!important}
+  .af-btn{width:100%;margin:16px 0}
+  .af-foot{text-align:center;font-size:14px;padding:8px 10px;background:#1f5b37}
+}
 </style>
 
-<div class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+<div class="af-page bg-slate-100 min-h-screen flex items-center justify-center p-4">
     <div class="max-w-3xl w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100">
-        <!-- download button hear  -->
-         <a href="<?= htmlspecialchars($form_file) ?>"
-            download="আবেদন-ফর্ম.pdf"
-            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition">
-                <i class="fa-solid fa-download"></i>
-            <span>ফর্ম ডাউনলোড করুন</span>
-        </a>
+        <!-- ফর্ম ডাউনলোড -->
+        <div class="af-dl">
+            <div class="af-dl-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>
+            </div>
+            <div class="af-dl-text">
+                <strong>হাতে লিখে পূরণ করতে চান?</strong>
+                <span>আবেদন ফর্মের PDF ডাউনলোড করে প্রিন্ট করুন</span>
+            </div>
+            <a class="af-dl-btn" href="<?= htmlspecialchars($form_file) ?>" download="আবেদন-ফর্ম.pdf">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                ফর্ম ডাউনলোড করুন
+            </a>
+        </div>
 
         <form id="afForm" class="af" action="apply.php" method="post">
             <div class="af-body">
