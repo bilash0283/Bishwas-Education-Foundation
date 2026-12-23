@@ -1,222 +1,273 @@
 <?php include 'include/header.php'; ?>
 
 <!-- home page popup modal start -->
-<?php
-$form_file = 'public/assets/forms/hifz-abedon-form.pdf';
-$event_poster = 'public/assets/forms/event_poster.jpeg';
-$apply_url = 'apply.php';
-?>
+    <?php
+    $form_file = 'public/assets/forms/hifz-abedon-form.pdf';
+    $event_poster = 'public/assets/forms/event_poster.jpeg';
+    $apply_url = 'apply.php';
+    ?>
 
-<!-- Event Popup Modal -->
-<div id="eventModal" class="fixed inset-0 z-[99999] hidden items-center justify-center bg-gray-950/90 backdrop-blur-md p-2 sm:p-5">
-    <div class="relative flex max-h-[96vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-white shadow-2xl">
-        <!-- Header -->
-        <div class="relative z-10 flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-4 py-3 sm:px-6">
-            <div>
-                <h2 class="text-base font-extrabold text-gray-800 sm:text-xl">
-                    <i class="fa-solid fa-calendar-days mr-2 text-emerald-600"></i>
-                    আমাদের আসন্ন আয়োজন
-                </h2>
-                <p class="mt-1 text-xs text-gray-500">
-                    হিফজুল কুরআন প্রতিযোগিতা ও পাগড়ী প্রদান অনুষ্ঠান
-                </p>
-            </div>
+    <!-- Event Notification (উপরে ডান পাশে) : হেডারের নিচে দূরত্ব বদলাতে top-20 / sm:top-24 বদলান -->
+    <div id="eventToast"
+        class="fixed top-20 right-0 z-[99998] w-72 max-w-[88vw] translate-x-full opacity-0 invisible transition-all duration-700 ease-out sm:top-24 sm:w-80"
+        role="status">
+        <div class="relative flex items-center rounded-l-2xl border border-r-0 border-l-4 border-emerald-600 bg-white shadow-2xl">
+            <button type="button" id="eventToastOpen" aria-haspopup="dialog"
+                class="flex min-w-0 flex-1 items-center gap-3 rounded-l-xl p-3 pr-12 text-left transition hover:bg-emerald-50">
+                <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
+                    <span class="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-30 motion-reduce:hidden"></span>
+                    <i class="fa-solid fa-calendar-days relative"></i>
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-sm font-extrabold text-gray-800">আমাদের আসন্ন আয়োজন</span>
+                    <span class="block text-xs text-gray-500">বিস্তারিত দেখতে ক্লিক করুন</span>
+                </span>
+            </button>
 
-            <button type="button"
-                onclick="closeEventModal()"
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition hover:bg-red-500 hover:text-white"
-                aria-label="Close Modal">
-                <i class="fa-solid fa-xmark text-lg"></i>
+            <button type="button" id="eventToastClose"
+                class="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition hover:bg-red-500 hover:text-white"
+                aria-label="বন্ধ করুন">
+                <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
+    </div>
 
-
-        <!-- Poster Viewer -->
-        <div id="posterContainer"
-            class="relative min-h-0 flex-1 overflow-auto bg-gray-100 p-2 sm:p-4"
-            style="touch-action: pan-x pan-y;">
-            <div id="posterWrapper" class="flex min-h-full items-start justify-center">
-                <img
-                    id="eventPoster"
-                    src="<?= htmlspecialchars($event_poster, ENT_QUOTES, 'UTF-8') ?>"
-                    alt="হিফজুল কুরআন প্রতিযোগিতার পোস্টার"
-                    draggable="false"
-                    class="block h-auto w-auto max-w-full rounded-lg shadow-lg select-none"
-                    style="transform: scale(1); transform-origin: top center;"
-                >
-            </div>
-
-            <!-- Loading -->
-            <div id="posterLoading"
-                class="absolute inset-0 flex items-center justify-center bg-gray-100">
-                <div class="text-center">
-                    <i class="fa-solid fa-spinner fa-spin text-3xl text-emerald-600"></i>
-                    <p class="mt-3 text-sm text-gray-500">পোস্টার লোড হচ্ছে...</p>
-                </div>
-            </div>
-
-            <!-- Error -->
-            <div id="posterError" class="absolute inset-0 hidden items-center justify-center bg-gray-100 p-5 text-center">
+    <!-- Event Popup Modal -->
+    <div id="eventModal" class="fixed inset-0 z-[99999] hidden items-center justify-center bg-gray-950/90 backdrop-blur-md p-2 sm:p-5">
+        <div class="relative flex max-h-[96vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-white shadow-2xl">
+            <!-- Header -->
+            <div class="relative z-10 flex shrink-0 items-center justify-between border-b border-gray-100 bg-white px-4 py-3 sm:px-6">
                 <div>
-                    <i class="fa-solid fa-image text-5xl text-gray-400"></i>
-
-                    <p class="mt-3 font-bold text-gray-700">
-                        Poster Load করা যাচ্ছে না!
-                    </p>
-
-                    <p class="mt-2 text-sm text-gray-500">
-                        Image path এবং file name চেক করুন।
+                    <h2 class="text-base font-extrabold text-gray-800 sm:text-xl">
+                        <i class="fa-solid fa-calendar-days mr-2 text-emerald-600"></i>
+                        আমাদের আসন্ন আয়োজন
+                    </h2>
+                    <p class="mt-1 text-xs text-gray-500">
+                        হিফজুল কুরআন প্রতিযোগিতা ও পাগড়ী প্রদান অনুষ্ঠান
                     </p>
                 </div>
+
+                <button type="button"
+                    onclick="closeEventModal()"
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition hover:bg-red-500 hover:text-white"
+                    aria-label="Close Modal">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
             </div>
-        </div>
-        <!-- Footer -->
-        <div class="relative z-10 shrink-0 border-t border-gray-100 bg-white p-3 sm:p-5">
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <!-- Download -->
-                <a href="<?= htmlspecialchars($form_file, ENT_QUOTES, 'UTF-8') ?>"
-                    download="আবেদন-ফর্ম.pdf"
-                    class="group flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-100 transition hover:-translate-y-0.5 hover:bg-emerald-700">
 
-                    <i class="fa-solid fa-download transition group-hover:animate-bounce"></i>
 
-                    আবেদন ফর্ম ডাউনলোড
+            <!-- Poster Viewer -->
+            <div id="posterContainer"
+                class="relative min-h-0 flex-1 overflow-auto bg-gray-100 p-2 sm:p-4"
+                style="touch-action: pan-x pan-y;">
+                <div id="posterWrapper" class="flex min-h-full items-start justify-center">
+                    <img
+                        id="eventPoster"
+                        data-src="<?= htmlspecialchars($event_poster, ENT_QUOTES, 'UTF-8') ?>"
+                        alt="হিফজুল কুরআন প্রতিযোগিতার পোস্টার"
+                        draggable="false"
+                        class="block h-auto w-auto max-w-full rounded-lg shadow-lg select-none"
+                        style="transform: scale(1); transform-origin: top center;"
+                    >
+                </div>
 
-                </a>
-                <!-- Apply -->
-                <a href="<?= htmlspecialchars($apply_url, ENT_QUOTES, 'UTF-8') ?>"
-                    class="group flex items-center justify-center gap-2 rounded-xl border-2 border-emerald-600 px-4 py-3.5 text-sm font-bold text-emerald-700 transition hover:-translate-y-0.5 hover:bg-emerald-600 hover:text-white">
+                <!-- Loading -->
+                <div id="posterLoading"
+                    class="absolute inset-0 flex items-center justify-center bg-gray-100">
+                    <div class="text-center">
+                        <i class="fa-solid fa-spinner fa-spin text-3xl text-emerald-600"></i>
+                        <p class="mt-3 text-sm text-gray-500">পোস্টার লোড হচ্ছে...</p>
+                    </div>
+                </div>
 
-                    অনলাইনে আবেদন করুন
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
+                <!-- Error -->
+                <div id="posterError" class="absolute inset-0 hidden items-center justify-center bg-gray-100 p-5 text-center">
+                    <div>
+                        <i class="fa-solid fa-image text-5xl text-gray-400"></i>
+
+                        <p class="mt-3 font-bold text-gray-700">
+                            Poster Load করা যাচ্ছে না!
+                        </p>
+
+                        <p class="mt-2 text-sm text-gray-500">
+                            Image path এবং file name চেক করুন।
+                        </p>
+                    </div>
+                </div>
             </div>
-            <!-- <p class="mt-3 text-center text-xs text-gray-400">
-                <i class="fa-solid fa-hand-pointer mr-1"></i>
-                Poster-এ Double Click অথবা Mobile-এ Pinch করে Zoom করুন।
-            </p> -->
+            <!-- Footer -->
+            <div class="relative z-10 shrink-0 border-t border-gray-100 bg-white p-3 sm:p-5">
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <!-- Download -->
+                    <a href="<?= htmlspecialchars($form_file, ENT_QUOTES, 'UTF-8') ?>"
+                        download="আবেদন-ফর্ম.pdf"
+                        class="group flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-100 transition hover:-translate-y-0.5 hover:bg-emerald-700">
+
+                        <i class="fa-solid fa-download transition group-hover:animate-bounce"></i>
+
+                        আবেদন ফর্ম ডাউনলোড
+
+                    </a>
+                    <!-- Apply -->
+                    <a href="<?= htmlspecialchars($apply_url, ENT_QUOTES, 'UTF-8') ?>"
+                        class="group flex items-center justify-center gap-2 rounded-xl border-2 border-emerald-600 px-4 py-3.5 text-sm font-bold text-emerald-700 transition hover:-translate-y-0.5 hover:bg-emerald-600 hover:text-white">
+
+                        অনলাইনে আবেদন করুন
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+                <!-- <p class="mt-3 text-center text-xs text-gray-400">
+                    <i class="fa-solid fa-hand-pointer mr-1"></i>
+                    Poster-এ Double Click অথবা Mobile-এ Pinch করে Zoom করুন।
+                </p> -->
+            </div>
         </div>
     </div>
-</div>
+
+    <!-- Modal Script -->
+    <script>
+
+        (function () {
+        const modal = document.getElementById('eventModal');
+        const poster = document.getElementById('eventPoster');
+        const container = document.getElementById('posterContainer');
+
+        const loading = document.getElementById('posterLoading');
+        const error = document.getElementById('posterError');
+
+        if (!modal || !poster || !container) return;
+
+        let zoom = 1;
+        let lastTap = 0;
+        let initialDistance = 0;
+        let initialZoom = 1;
+
+        let isDragging = false;
+        let startX = 0;
+        let startY = 0;
+        let scrollLeft = 0;
+        let scrollTop = 0;
 
 
-<!-- Modal Script -->
-<script>
+        // Poster Loading Check
+        poster.onload = function () {
+            loading.classList.add('hidden');
+            error.classList.add('hidden');
+        };
 
-(function () {
-
-    const modal = document.getElementById('eventModal');
-    const poster = document.getElementById('eventPoster');
-    const container = document.getElementById('posterContainer');
-
-    const loading = document.getElementById('posterLoading');
-    const error = document.getElementById('posterError');
-
-    if (!modal || !poster || !container) return;
-
-    let zoom = 1;
-    let lastTap = 0;
-    let initialDistance = 0;
-    let initialZoom = 1;
-
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let scrollLeft = 0;
-    let scrollTop = 0;
+        poster.onerror = function () {
+            loading.classList.add('hidden');
+            error.classList.remove('hidden');
+            error.classList.add('flex');
+        };
 
 
-    // Poster Loading Check
-    poster.onload = function () {
-        loading.classList.add('hidden');
-        error.classList.add('hidden');
-    };
+        // ===== ছোট নোটিফিকেশন =====
+        const toast = document.getElementById('eventToast');
+        const hiddenClasses = ['translate-x-full', 'opacity-0', 'invisible'];
+        const SNOOZE = 30 * 1000;   // বন্ধ করার ৩০ সেকেন্ড পর আবার আসবে
+        const KEY = 'eventToastHiddenUntil';
+        let toastTimer;
 
-    poster.onerror = function () {
-        loading.classList.add('hidden');
-        error.classList.remove('hidden');
-        error.classList.add('flex');
-    };
-
-
-    // Open Modal
-    function openModal() {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-    }
-
-
-    // Close Modal
-    window.closeEventModal = function () {
-
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-
-        document.body.style.overflow = '';
-
-        resetZoom();
-    };
-
-
-    // Reset Zoom
-    function resetZoom() {
-
-        zoom = 1;
-
-        poster.style.width = 'auto';
-        poster.style.maxWidth = '100%';
-        poster.style.transform = 'none';
-        poster.style.cursor = 'zoom-in';
-
-        container.scrollTo({
-            top: 0,
-            left: 0,
-            behavior: 'instant'
-        });
-
-    }
-
-
-    // Apply Zoom
-    function applyZoom(value, x, y) {
-
-        zoom = Math.min(Math.max(value, 1), 4);
-
-        const width = poster.naturalWidth * zoom;
-        const height = poster.naturalHeight * zoom;
-
-        poster.style.maxWidth = 'none';
-        poster.style.width = width + 'px';
-        poster.style.transform = 'none';
-
-        poster.style.cursor = zoom > 1 ? 'grab' : 'zoom-in';
-
-    }
-
-
-    // Double Click Zoom
-    poster.addEventListener('dblclick', function (e) {
-
-        e.preventDefault();
-
-        if (zoom > 1) {
-            resetZoom();
-        } else {
-            applyZoom(2);
+        function showToast() {
+            toast.classList.remove(...hiddenClasses);
         }
 
-    });
+        function hideToast() {
+            toast.classList.add(...hiddenClasses);
+        }
+
+        // নির্দিষ্ট সময় পরে নোটিফিকেশন দেখাবে
+        function scheduleToast(delay) {
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(showToast, delay);
+        }
+
+        // বন্ধ করা হলে সময় মনে রাখবে, অন্য পেজে গেলে বা রিফ্রেশ করলেও ৩০ সেকেন্ডের আগে আসবে না
+        function snoozeToast() {
+            hideToast();
+            try { localStorage.setItem(KEY, Date.now() + SNOOZE); } catch (e) {}
+            scheduleToast(SNOOZE);
+        }
+
+        function startToast() {
+            let wait = 0;
+            try { wait = Number(localStorage.getItem(KEY)) - Date.now(); } catch (e) {}
+            scheduleToast(Math.min(Math.max(wait || 0, 800), SNOOZE));
+        }
+
+        document.getElementById('eventToastClose').addEventListener('click', snoozeToast);
+        document.getElementById('eventToastOpen').addEventListener('click', openModal);
 
 
-    // Mobile Double Tap Zoom
-    poster.addEventListener('touchend', function (e) {
+        // Open Modal
+        function openModal() {
+            clearTimeout(toastTimer);
+            hideToast();
 
-        if (e.touches.length > 0) return;
+            if (!poster.getAttribute('src')) {
+                poster.src = poster.dataset.src;
+            }
 
-        const now = Date.now();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
 
-        if (now - lastTap < 300) {
+
+        // Close Modal
+        window.closeEventModal = function () {
+
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+
+            document.body.style.overflow = '';
+
+            resetZoom();
+            snoozeToast();
+        };
+
+
+        // Reset Zoom
+        function resetZoom() {
+
+            zoom = 1;
+
+            poster.style.width = 'auto';
+            poster.style.maxWidth = '100%';
+            poster.style.transform = 'none';
+            poster.style.cursor = 'zoom-in';
+
+            container.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: 'instant'
+            });
+
+        }
+
+
+        // Apply Zoom
+        function applyZoom(value, x, y) {
+
+            zoom = Math.min(Math.max(value, 1), 4);
+
+            const width = poster.naturalWidth * zoom;
+            const height = poster.naturalHeight * zoom;
+
+            poster.style.maxWidth = 'none';
+            poster.style.width = width + 'px';
+            poster.style.transform = 'none';
+
+            poster.style.cursor = zoom > 1 ? 'grab' : 'zoom-in';
+
+        }
+
+
+        // Double Click Zoom
+        poster.addEventListener('dblclick', function (e) {
+
+            e.preventDefault();
 
             if (zoom > 1) {
                 resetZoom();
@@ -224,142 +275,155 @@ $apply_url = 'apply.php';
                 applyZoom(2);
             }
 
-            lastTap = 0;
-
-        } else {
-            lastTap = now;
-        }
-
-    });
+        });
 
 
-    // Pinch Zoom
-    container.addEventListener('touchstart', function (e) {
+        // Mobile Double Tap Zoom
+        poster.addEventListener('touchend', function (e) {
 
-        if (e.touches.length === 2) {
+            if (e.touches.length > 0) return;
 
-            initialDistance = Math.hypot(
-                e.touches[0].clientX - e.touches[1].clientX,
-                e.touches[0].clientY - e.touches[1].clientY
-            );
+            const now = Date.now();
 
-            initialZoom = zoom;
+            if (now - lastTap < 300) {
 
-        }
+                if (zoom > 1) {
+                    resetZoom();
+                } else {
+                    applyZoom(2);
+                }
 
-    }, { passive: true });
+                lastTap = 0;
+
+            } else {
+                lastTap = now;
+            }
+
+        });
 
 
-    container.addEventListener('touchmove', function (e) {
+        // Pinch Zoom
+        container.addEventListener('touchstart', function (e) {
 
-        if (e.touches.length === 2 && initialDistance > 0) {
+            if (e.touches.length === 2) {
+
+                initialDistance = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+
+                initialZoom = zoom;
+
+            }
+
+        }, { passive: true });
+
+
+        container.addEventListener('touchmove', function (e) {
+
+            if (e.touches.length === 2 && initialDistance > 0) {
+
+                e.preventDefault();
+
+                const distance = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+
+                const newZoom = initialZoom * (distance / initialDistance);
+
+                applyZoom(newZoom);
+
+            }
+
+        }, { passive: false });
+
+
+        container.addEventListener('touchend', function () {
+            initialDistance = 0;
+        });
+
+
+        // Mouse Wheel Zoom
+        container.addEventListener('wheel', function (e) {
+
+            if (!e.ctrlKey) return;
 
             e.preventDefault();
 
-            const distance = Math.hypot(
-                e.touches[0].clientX - e.touches[1].clientX,
-                e.touches[0].clientY - e.touches[1].clientY
-            );
+            applyZoom(zoom + (e.deltaY < 0 ? 0.2 : -0.2));
 
-            const newZoom = initialZoom * (distance / initialDistance);
+        }, { passive: false });
 
-            applyZoom(newZoom);
 
+        // Drag Poster
+        poster.addEventListener('mousedown', function (e) {
+
+            if (zoom <= 1) return;
+
+            isDragging = true;
+
+            startX = e.pageX;
+            startY = e.pageY;
+
+            scrollLeft = container.scrollLeft;
+            scrollTop = container.scrollTop;
+
+            poster.style.cursor = 'grabbing';
+
+            e.preventDefault();
+
+        });
+
+
+        window.addEventListener('mousemove', function (e) {
+
+            if (!isDragging) return;
+
+            container.scrollLeft = scrollLeft - (e.pageX - startX);
+            container.scrollTop = scrollTop - (e.pageY - startY);
+
+        });
+
+
+        window.addEventListener('mouseup', function () {
+
+            isDragging = false;
+
+            poster.style.cursor = zoom > 1 ? 'grab' : 'zoom-in';
+
+        });
+
+
+        // Outside Click Close
+        modal.addEventListener('click', function (e) {
+
+            if (e.target === modal) {
+                closeEventModal();
+            }
+
+        });
+
+
+        // Escape Key
+        document.addEventListener('keydown', function (e) {
+
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeEventModal();
+            }
+
+        });
+
+
+        // পেজ লোড শেষ হলে শুধু ছোট নোটিফিকেশন দেখাবে
+        if (document.readyState === 'complete') {
+            startToast();
+        } else {
+            window.addEventListener('load', startToast, { once: true });
         }
-
-    }, { passive: false });
-
-
-    container.addEventListener('touchend', function () {
-        initialDistance = 0;
-    });
-
-
-    // Mouse Wheel Zoom
-    container.addEventListener('wheel', function (e) {
-
-        if (!e.ctrlKey) return;
-
-        e.preventDefault();
-
-        applyZoom(zoom + (e.deltaY < 0 ? 0.2 : -0.2));
-
-    }, { passive: false });
-
-
-    // Drag Poster
-    poster.addEventListener('mousedown', function (e) {
-
-        if (zoom <= 1) return;
-
-        isDragging = true;
-
-        startX = e.pageX;
-        startY = e.pageY;
-
-        scrollLeft = container.scrollLeft;
-        scrollTop = container.scrollTop;
-
-        poster.style.cursor = 'grabbing';
-
-        e.preventDefault();
-
-    });
-
-
-    window.addEventListener('mousemove', function (e) {
-
-        if (!isDragging) return;
-
-        container.scrollLeft = scrollLeft - (e.pageX - startX);
-        container.scrollTop = scrollTop - (e.pageY - startY);
-
-    });
-
-
-    window.addEventListener('mouseup', function () {
-
-        isDragging = false;
-
-        poster.style.cursor = zoom > 1 ? 'grab' : 'zoom-in';
-
-    });
-
-
-    // Outside Click Close
-    modal.addEventListener('click', function (e) {
-
-        if (e.target === modal) {
-            closeEventModal();
-        }
-
-    });
-
-
-    // Escape Key
-    document.addEventListener('keydown', function (e) {
-
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-            closeEventModal();
-        }
-
-    });
-
-
-    // Show Modal On Page Load
-    if (document.readyState === 'complete') {
-        openModal();
-    } else {
-        window.addEventListener('load', openModal, { once: true });
-    }
-
-})();
-
-</script>
-
+    })();
+    </script>
 <!-- home page popup modal end -->
-
-<!-- home page popup modal start -->
 
 <!-- Hero Section -->
 <?php
