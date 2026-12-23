@@ -61,18 +61,22 @@
             <span class="et-shine pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 bg-gradient-to-r from-transparent via-white to-transparent opacity-60" style="transform:translateX(-120%)"></span>
 
             <!-- উপরে: ক্যালেন্ডার, নাম ও ক্লোজ বাটন -->
-            <div class="et-item flex items-center gap-2 px-2.5 py-2 sm:px-3 sm:py-2.5">
-                <span class="et-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-800 text-sm text-white shadow sm:h-10 sm:w-10 sm:text-base">
+            <div class="et-item flex items-center gap-2 px-2.5 py-2 sm:gap-3 sm:px-3 sm:py-2.5">
+                <span class="et-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-800 text-sm text-white shadow sm:h-11 sm:w-11 sm:text-lg">
                     <i class="fa-solid fa-calendar-days"></i>
                 </span>
-                <span class="min-w-0 flex-1 text-[13px] font-extrabold leading-snug text-gray-800 sm:text-base">আসন্ন অনুষ্ঠান</span>
+
+                <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="text-[13px] font-extrabold leading-tight text-gray-800 sm:text-lg">Upcoming Event</span>
+                    <span class="mt-0.5 text-[10px] font-medium leading-tight text-emerald-600 sm:text-xs">আসন্ন অনুষ্ঠান</span>
+                </span>
+
                 <button type="button" id="eventToastClose"
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition duration-300 hover:rotate-90 hover:bg-red-500 hover:text-white"
+                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition duration-300 hover:rotate-90 hover:bg-red-500 hover:text-white sm:h-8 sm:w-8"
                     aria-label="বন্ধ করুন">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-
             <!-- নিচে: পোস্টারের ছবি (ক্লিক করলে বড় পপআপ খুলবে) -->
             <button type="button" id="eventToastOpen" aria-haspopup="dialog"
                 class="et-open et-item block w-full px-2 pb-2 text-center sm:px-3 sm:pb-3">
@@ -215,7 +219,7 @@
 
         // ===== ছোট নোটিফিকেশন =====
         const toast = document.getElementById('eventToast');
-        const SNOOZE = 30 * 1000;   // বন্ধ করার ৩০ সেকেন্ড পর আবার আসবে
+        const SNOOZE = 20 * 1000;   // বন্ধ করার ২০ সেকেন্ড পর আবার আসবে
         const KEY = 'eventToastHiddenUntil';
         let toastTimer;
 
