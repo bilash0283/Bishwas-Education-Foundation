@@ -7,27 +7,78 @@
     $apply_url = 'apply.php';
     ?>
 
-    <!-- Event Notification (উপরে ডান পাশে) : হেডারের নিচে দূরত্ব বদলাতে top-20 / sm:top-24 বদলান -->
-    <div id="eventToast"
-        class="fixed top-20 right-0 z-[99998] w-72 max-w-[88vw] translate-x-full opacity-0 invisible transition-all duration-700 ease-out sm:top-24 sm:w-80"
-        role="status">
-        <div class="relative flex items-center rounded-l-2xl border border-r-0 border-l-4 border-emerald-600 bg-white shadow-2xl">
-            <button type="button" id="eventToastOpen" aria-haspopup="dialog"
-                class="flex min-w-0 flex-1 items-center gap-3 rounded-l-xl p-3 pr-12 text-left transition hover:bg-emerald-50">
-                <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
-                    <span class="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-30 motion-reduce:hidden"></span>
-                    <i class="fa-solid fa-calendar-days relative"></i>
-                </span>
-                <span class="min-w-0">
-                    <span class="block text-sm font-extrabold text-gray-800">আমাদের আসন্ন আয়োজন</span>
-                    <span class="block text-xs text-gray-500">বিস্তারিত দেখতে ক্লিক করুন</span>
-                </span>
-            </button>
+    <!-- Event Notification (উপরে ডান পাশে ভাসমান কার্ড) -->
+    <style>
+        /* হেডারের নিচে দূরত্ব বদলাতে top এর মান বদলান */
+        #eventToast{
+            position:fixed; top:84px; right:12px; z-index:99998;
+            width:200px;   /* মোবাইলে ছোট */
+            opacity:0; visibility:hidden;
+            transform:translate3d(calc(100% + 32px),0,0) scale(.94);
+            /* চলে যাওয়ার অ্যানিমেশন */
+            transition:transform .55s cubic-bezier(.6,-.2,.75,.2), opacity .45s ease .1s, visibility 0s linear .55s;
+            will-change:transform;
+        }
+        #eventToast .et-poster{ max-height:30vh; }
+        @media (min-width:640px){
+            #eventToast{ top:100px; right:20px; width:280px; }
+            #eventToast .et-poster{ max-height:48vh; }
+        }
 
-            <button type="button" id="eventToastClose"
-                class="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition hover:bg-red-500 hover:text-white"
-                aria-label="বন্ধ করুন">
-                <i class="fa-solid fa-xmark"></i>
+        /* আসার অ্যানিমেশন (হালকা স্প্রিং) */
+        #eventToast.is-open{
+            opacity:1; visibility:visible; transform:none;
+            transition:transform .9s cubic-bezier(.2,1.25,.3,1), opacity .4s ease, visibility 0s;
+        }
+        #eventToast .et-card{ box-shadow:0 18px 45px -12px rgba(6,78,59,.35), 0 4px 14px rgba(15,23,42,.08); transition:transform .3s ease, box-shadow .3s ease; }
+        #eventToast .et-card:hover{ transform:translateY(-3px); box-shadow:0 26px 55px -14px rgba(6,78,59,.45), 0 6px 18px rgba(15,23,42,.1); }
+
+        /* ভেতরের অংশ একটার পর একটা ভেসে উঠবে */
+        #eventToast .et-item{ opacity:0; transform:translateX(18px); transition:opacity .2s ease, transform .2s ease; }
+        #eventToast.is-open .et-item{ opacity:1; transform:none; transition:opacity .5s ease, transform .6s cubic-bezier(.2,.9,.3,1); }
+        #eventToast.is-open .et-item{ transition-delay:.25s; }
+        #eventToast.is-open .et-open{ transition-delay:.38s; }
+
+        #eventToast.is-open .et-icon i{ animation:et-ring 3.2s ease 1.1s infinite; }
+        #eventToast.is-open .et-shine{ animation:et-shine 1.3s ease .7s 1 both; }
+        #eventToast .et-arrow{ transition:transform .3s ease; }
+        #eventToast .et-open:hover .et-arrow{ transform:translateX(5px); }
+
+        @keyframes et-ring{ 0%,20%,100%{transform:rotate(0)} 4%{transform:rotate(-16deg)} 8%{transform:rotate(14deg)} 12%{transform:rotate(-9deg)} 16%{transform:rotate(6deg)} }
+        @keyframes et-shine{ from{transform:translateX(-120%) skewX(-20deg)} to{transform:translateX(420%) skewX(-20deg)} }
+
+        @media (prefers-reduced-motion:reduce){
+            #eventToast, #eventToast.is-open{ transform:none; transition:opacity .3s ease, visibility 0s linear .3s; }
+            #eventToast.is-open{ transition:opacity .3s ease; }
+            #eventToast .et-item{ transform:none; }
+            #eventToast.is-open .et-icon i, #eventToast.is-open .et-shine{ animation:none; }
+        }
+    </style>
+
+    <div id="eventToast" role="status">
+        <div class="et-card relative overflow-hidden rounded-2xl border border-emerald-100 bg-white">
+            <div class="h-1 bg-gradient-to-r from-emerald-700 via-emerald-500 to-amber-400"></div>
+            <span class="et-shine pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 bg-gradient-to-r from-transparent via-white to-transparent opacity-60" style="transform:translateX(-120%)"></span>
+
+            <!-- উপরে: ক্যালেন্ডার, নাম ও ক্লোজ বাটন -->
+            <div class="et-item flex items-center gap-2 px-2.5 py-2 sm:px-3 sm:py-2.5">
+                <span class="et-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-emerald-800 text-sm text-white shadow sm:h-10 sm:w-10 sm:text-base">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </span>
+                <span class="min-w-0 flex-1 text-[13px] font-extrabold leading-snug text-gray-800 sm:text-base">আসন্ন অনুষ্ঠান</span>
+                <button type="button" id="eventToastClose"
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition duration-300 hover:rotate-90 hover:bg-red-500 hover:text-white"
+                    aria-label="বন্ধ করুন">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- নিচে: পোস্টারের ছবি (ক্লিক করলে বড় পপআপ খুলবে) -->
+            <button type="button" id="eventToastOpen" aria-haspopup="dialog"
+                class="et-open et-item block w-full px-2 pb-2 text-center sm:px-3 sm:pb-3">
+                <img src="<?= htmlspecialchars($event_poster, ENT_QUOTES, 'UTF-8') ?>"
+                    alt="হিফজুল কুরআন প্রতিযোগিতার পোস্টার"
+                    class="et-poster block w-full rounded-lg bg-gray-100 object-contain">
             </button>
         </div>
     </div>
@@ -40,7 +91,7 @@
                 <div>
                     <h2 class="text-base font-extrabold text-gray-800 sm:text-xl">
                         <i class="fa-solid fa-calendar-days mr-2 text-emerald-600"></i>
-                        আমাদের আসন্ন আয়োজন
+                        আসন্ন অনুষ্ঠান
                     </h2>
                     <p class="mt-1 text-xs text-gray-500">
                         হিফজুল কুরআন প্রতিযোগিতা ও পাগড়ী প্রদান অনুষ্ঠান
@@ -164,17 +215,19 @@
 
         // ===== ছোট নোটিফিকেশন =====
         const toast = document.getElementById('eventToast');
-        const hiddenClasses = ['translate-x-full', 'opacity-0', 'invisible'];
         const SNOOZE = 30 * 1000;   // বন্ধ করার ৩০ সেকেন্ড পর আবার আসবে
         const KEY = 'eventToastHiddenUntil';
         let toastTimer;
 
+        // body-র সরাসরি ভেতরে নেওয়া হলো, যাতে পেজের অন্য কোনো অংশ বা স্ক্রল এর উপর প্রভাব না ফেলে
+        document.body.appendChild(toast);
+
         function showToast() {
-            toast.classList.remove(...hiddenClasses);
+            toast.classList.add('is-open');
         }
 
         function hideToast() {
-            toast.classList.add(...hiddenClasses);
+            toast.classList.remove('is-open');
         }
 
         // নির্দিষ্ট সময় পরে নোটিফিকেশন দেখাবে
