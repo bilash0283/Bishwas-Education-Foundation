@@ -1,5 +1,79 @@
 <?php include 'include/header.php'; ?>
 
+    <!-- home page popup modal start -->
+    <?php
+    $redirectUrl = "https://example.com";
+    ?>
+
+    <div id="welcomeModal"
+        class="fixed inset-0 z-[99999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+
+        <div class="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl">
+
+            <!-- Close Button -->
+            <button
+                onclick="closeWelcomeModal()"
+                class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-700 shadow hover:bg-red-500 hover:text-white transition"
+                aria-label="Close">
+                ✕
+            </button>
+
+            <!-- Banner -->
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-10 text-center text-white">
+
+                <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-white/20 text-4xl">
+                    🎉
+                </div>
+
+                <h2 class="text-2xl font-bold sm:text-3xl">
+                    Welcome!
+                </h2>
+
+                <p class="mt-2 text-sm text-white/90 sm:text-base">
+                    We are happy to have you here.
+                </p>
+
+            </div>
+
+            <!-- Content -->
+            <div class="px-6 py-7 text-center">
+
+                <h3 class="text-xl font-bold text-gray-800">
+                    Discover Something Amazing
+                </h3>
+
+                <p class="mt-3 text-sm leading-6 text-gray-600">
+                    Click the button below to visit our special page
+                    and explore more exciting opportunities.
+                </p>
+
+                <!-- Redirect Button -->
+                <a href="<?= htmlspecialchars($redirectUrl, ENT_QUOTES, 'UTF-8') ?>"
+                class="mt-6 flex w-full items-center justify-center rounded-xl bg-indigo-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-indigo-200 transition duration-300 hover:-translate-y-1 hover:bg-indigo-700">
+
+                    Visit Now
+                    <span class="ml-2">→</span>
+
+                </a>
+
+                <button
+                    onclick="closeWelcomeModal()"
+                    class="mt-4 text-sm font-medium text-gray-500 hover:text-gray-800">
+                    Maybe Later
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function closeWelcomeModal() {
+            document.getElementById('welcomeModal').style.display = 'none';
+        }
+    </script>
+    <!-- home page popup modal start -->
+
     <!-- Hero Section -->
     <?php 
         $query = "SELECT * FROM hero_settings WHERE id = 1 LIMIT 1";
