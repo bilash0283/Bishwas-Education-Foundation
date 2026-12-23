@@ -12,17 +12,17 @@
         /* হেডারের নিচে দূরত্ব বদলাতে top এর মান বদলান */
         #eventToast{
             position:fixed; top:84px; right:12px; z-index:99998;
-            width:200px;   /* মোবাইলে ছোট */
+            width:270px; max-width:calc(100vw - 24px);   /* মোবাইলে কার্ডের চওড়া */
             opacity:0; visibility:hidden;
             transform:translate3d(calc(100% + 32px),0,0) scale(.94);
             /* চলে যাওয়ার অ্যানিমেশন */
             transition:transform .55s cubic-bezier(.6,-.2,.75,.2), opacity .45s ease .1s, visibility 0s linear .55s;
             will-change:transform;
         }
-        #eventToast .et-poster{ max-height:30vh; }
+        #eventToast .et-poster{ max-height:50vh; }   /* মোবাইলে ছবির উচ্চতা */
         @media (min-width:640px){
-            #eventToast{ top:100px; right:20px; width:280px; }
-            #eventToast .et-poster{ max-height:48vh; }
+            #eventToast{ top:100px; right:20px; width:390px; }   /* কম্পিউটারে কার্ডের চওড়া */
+            #eventToast .et-poster{ max-height:64vh; }   /* কম্পিউটারে ছবির উচ্চতা */
         }
 
         /* আসার অ্যানিমেশন (হালকা স্প্রিং) */
@@ -243,7 +243,7 @@
             toastTimer = setTimeout(showToast, delay);
         }
 
-        // বন্ধ করা হলে সময় মনে রাখবে, অন্য পেজে গেলে বা রিফ্রেশ করলেও ৩০ সেকেন্ডের আগে আসবে না
+        // বন্ধ করা হলে সময় মনে রাখবে, অন্য পেজে গেলে বা রিফ্রেশ করলেও ২০ সেকেন্ডের আগে আসবে না
         function snoozeToast() {
             hideToast();
             try { localStorage.setItem(KEY, Date.now() + SNOOZE); } catch (e) {}
@@ -484,6 +484,8 @@
     })();
     </script>
 <!-- home page popup modal end -->
+
+
 
 <!-- Hero Section -->
 <?php
