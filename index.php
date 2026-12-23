@@ -67,8 +67,7 @@
                 </span>
 
                 <span class="flex min-w-0 flex-1 flex-col">
-                    <span class="text-[13px] font-extrabold leading-tight text-gray-800 sm:text-lg">Upcoming Event</span>
-                    <span class="mt-0.5 text-[10px] font-medium leading-tight text-emerald-600 sm:text-xs">আসন্ন অনুষ্ঠান</span>
+                    <span class="text-[13px] font-extrabold leading-tight text-gray-800 sm:text-lg">আসন্ন অনুষ্ঠান <small class="mt-0.5 text-[10px] font-medium leading-tight text-emerald-600 sm:text-xs">(Event)</small></span>
                 </span>
 
                 <button type="button" id="eventToastClose"
@@ -83,6 +82,10 @@
                 <img src="<?= htmlspecialchars($event_poster, ENT_QUOTES, 'UTF-8') ?>"
                     alt="হিফজুল কুরআন প্রতিযোগিতার পোস্টার"
                     class="et-poster block w-full rounded-lg bg-gray-100 object-contain">
+
+                <span class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 sm:text-xs">
+                    বিস্তারিত দেখুন <i class="et-arrow fa-solid fa-arrow-right"></i>
+                </span>
             </button>
         </div>
     </div>
