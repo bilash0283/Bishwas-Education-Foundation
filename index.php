@@ -84,7 +84,7 @@
                     class="et-poster block w-full rounded-lg bg-gray-100 object-contain">
 
                 <span class="mt-2 inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 sm:text-xs">
-                    বিস্তারিত দেখুন <i class="et-arrow fa-solid fa-arrow-right"></i>
+                    বিস্তারিত / রেজিস্ট্রেশন করুন <i class="fa-solid fa-hand-pointer"></i>
                 </span>
             </button>
         </div>
