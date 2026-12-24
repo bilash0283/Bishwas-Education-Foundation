@@ -94,6 +94,10 @@
                         $filePath = 'pages/contact_messages.php';
                         break;
 
+                    case 'applications':
+                        $filePath = 'pages/applications.php';
+                        break;
+
                     default:
                         $filePath = 'pages/404.php';
                         break;
