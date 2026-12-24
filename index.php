@@ -485,8 +485,6 @@
     </script>
 <!-- home page popup modal end -->
 
-
-
 <!-- Hero Section -->
 <?php
 $query = "SELECT * FROM hero_settings WHERE id = 1 LIMIT 1";
