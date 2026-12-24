@@ -154,6 +154,10 @@
                 <i class="fa-solid fa-id-card w-4 text-sm <?php echo getIconClass('my_certificates', $currentPage, 'text-indigo-500'); ?>"></i> Certificates & ID Cards
             </a>
 
+             <a href="?page=applications" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?php echo getNavClass('applications', $currentPage); ?>">
+                <i class="fa-solid fa-id-card w-4 text-sm <?php echo getIconClass('applications', $currentPage, 'text-indigo-500'); ?>"></i> Applications
+            </a>
+
             <a href="?page=notice_board" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?php echo getNavClass('notice_board', $currentPage); ?>">
                 <i class="fa-solid fa-bullhorn w-4 text-sm <?php echo getIconClass('notice_board', $currentPage, 'text-orange-500'); ?>"></i> Notice Board
             </a>
