@@ -1,11 +1,11 @@
 <?php
 /* ==========================================================
    applications.php  (single file)
-   হিফজ প্রতিযোগিতার আবেদন: List + Live search + View / Edit / Delete + Pagination
+   হিফজ প্রতিযোগিতার আবেদন: List + Live search + View / Edit / Delete + Pagination + Excel Export
 
    PERMISSION (events.php এর মতোই):
-   - Admin / Executive Member : view + edit + delete
-   - Volunteer                : view + edit
+   - Admin / Executive Member : view + edit + delete + export
+   - Volunteer                : view + edit + export
    - Others (login করা)       : view only
    ========================================================== */
 
@@ -35,6 +35,7 @@ $isAdmin   = ($utype === 'Admin' || $utype === 'Executive Member');
 $isVol     = in_array($utype, ['Executive Member', 'Executive'], true);
 $canEdit   = ($isAdmin || $isVol);
 $canDelete = $isAdmin;
+$canExport = $canEdit;   // সবাইকে export দিতে চাইলে লিখুন: $canExport = true;
 $canView   = true;   // শুধু Admin ও Volunteer দেখতে পারবে চাইলে লিখুন: $canView = $canEdit;
 
 if (empty($_SESSION['csrf'])) {
@@ -104,22 +105,112 @@ function hz_en($v) { return str_replace(['০','১','২','৩','৪','৫','�
 function hz_phone($v) { return preg_replace('/^\+?88(?=01)/', '', preg_replace('/[\s\-]/', '', hz_en($v))); }
 function hz_in($source, $key) { return isset($source[$key]) && is_string($source[$key]) ? trim($source[$key]) : ''; }
 
+/* ---------- Excel (.xlsx) তৈরি, কোনো library লাগে না ---------- */
+function hz_xml($v) {
+    $v = (string) preg_replace('/[^\x{9}\x{A}\x{D}\x{20}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u', '', (string) $v);
+    return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+}
+
+// সব লেখা text হিসেবে যায়, তাই ফোন নাম্বারের শুরুর 0 থাকে এবং কোনো formula চলে না
+function hz_cell($ref, $value, $style) {
+    return '<c r="' . $ref . '" s="' . $style . '" t="inlineStr"><is><t xml:space="preserve">' . hz_xml($value) . '</t></is></c>';
+}
+
+function hz_xlsx($headers, $widths, $rows) {
+    $cols = '';
+    $head = '';
+    foreach ($headers as $i => $label) {
+        $n = $i + 1;
+        $cols .= '<col min="' . $n . '" max="' . $n . '" width="' . $widths[$i] . '" customWidth="1"/>';
+        $head .= hz_cell(chr(65 + $i) . '1', $label, 1);
+    }
+    $data = '<row r="1">' . $head . '</row>';
+    $r = 1;
+    foreach ($rows as $row) {
+        $r++;
+        $data .= '<row r="' . $r . '">';
+        foreach (array_values($row) as $i => $value) {
+            $ref = chr(65 + $i) . $r;
+            // প্রথম কলাম (আবেদন নং) সংখ্যা, যাতে Excel এ ঠিকমতো sort হয়
+            $data .= $i === 0 ? '<c r="' . $ref . '" s="2"><v>' . (int) $value . '</v></c>' : hz_cell($ref, $value, 2);
+        }
+        $data .= '</row>';
+    }
+    $last = chr(64 + count($headers)) . $r;
+
+    $xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?' . '>';
+    $main = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+    $rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    $pkg = 'http://schemas.openxmlformats.org/package/2006/relationships';
+    $type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+    $border = '<border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border>';
+
+    $files = [
+        '[Content_Types].xml' => '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            . '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            . '<Default Extension="xml" ContentType="application/xml"/>'
+            . '<Override PartName="/xl/workbook.xml" ContentType="' . $type . 'sheet.main+xml"/>'
+            . '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="' . $type . 'worksheet+xml"/>'
+            . '<Override PartName="/xl/styles.xml" ContentType="' . $type . 'styles+xml"/>'
+            . '</Types>',
+        '_rels/.rels' => '<Relationships xmlns="' . $pkg . '">'
+            . '<Relationship Id="rId1" Type="' . $rel . '/officeDocument" Target="xl/workbook.xml"/>'
+            . '</Relationships>',
+        'xl/workbook.xml' => '<workbook xmlns="' . $main . '" xmlns:r="' . $rel . '">'
+            . '<sheets><sheet name="Applications" sheetId="1" r:id="rId1"/></sheets></workbook>',
+        'xl/_rels/workbook.xml.rels' => '<Relationships xmlns="' . $pkg . '">'
+            . '<Relationship Id="rId1" Type="' . $rel . '/worksheet" Target="worksheets/sheet1.xml"/>'
+            . '<Relationship Id="rId2" Type="' . $rel . '/styles" Target="styles.xml"/>'
+            . '</Relationships>',
+        'xl/styles.xml' => '<styleSheet xmlns="' . $main . '">'
+            . '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>'
+            . '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>'
+            . '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+            . '<fill><patternFill patternType="solid"><fgColor rgb="FF059669"/><bgColor indexed="64"/></patternFill></fill></fills>'
+            . '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' . $border . '</borders>'
+            . '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+            . '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+            . '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
+            . '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs>'
+            . '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>'
+            . '</styleSheet>',
+        'xl/worksheets/sheet1.xml' => '<worksheet xmlns="' . $main . '">'
+            . '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
+            . '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+            . '<sheetFormatPr defaultRowHeight="15"/>'
+            . '<cols>' . $cols . '</cols><sheetData>' . $data . '</sheetData>'
+            . '<autoFilter ref="A1:' . $last . '"/>'
+            . '<pageMargins left="0.3" right="0.3" top="0.5" bottom="0.5" header="0.3" footer="0.3"/>'
+            . '<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'
+            . '</worksheet>',
+    ];
+
+    $tmp = tempnam(sys_get_temp_dir(), 'hz');
+    $zip = new ZipArchive();
+    if ($tmp === false || $zip->open($tmp, ZipArchive::OVERWRITE) !== true) { throw new Exception('Excel file তৈরি করা যায়নি।'); }
+    foreach ($files as $name => $content) { $zip->addFromString($name, $xml . $content); }
+    $zip->close();
+    $binary = file_get_contents($tmp);
+    @unlink($tmp);
+    return $binary;
+}
+
 /* ==========================================================
-   AJAX HANDLER (?act=list / save / delete)
+   AJAX HANDLER (?act=list / export / save / delete)
    ========================================================== */
 $act = hz_in($_GET, 'act');
 if ($act !== '') {
     try {
         if (!$canView) { hz_json(['ok' => false, 'msg' => 'আপনার এই তথ্য দেখার অনুমতি নেই।']); }
 
-        if ($act !== 'list') {
+        if ($act !== 'list' && $act !== 'export') {
             if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals($_SESSION['csrf'], hz_in($_POST, 'csrf'))) {
                 hz_json(['ok' => false, 'msg' => 'Invalid session. পেজ রিলোড করুন।']);
             }
         }
 
-        /* ----- LIST + SEARCH ----- */
-        if ($act === 'list') {
+        /* ----- LIST + SEARCH + EXPORT ----- */
+        if ($act === 'list' || $act === 'export') {
             $q   = hz_in($_GET, 'q');
             $by  = hz_in($_GET, 'by');
             $per = (int) hz_in($_GET, 'per');
@@ -151,6 +242,23 @@ if ($act !== '') {
                 $where[] = '(' . implode(' OR ', $or) . ')';
             }
             $w = $where ? ' WHERE ' . implode(' AND ', $where) : '';
+
+            /* ----- EXPORT: search filter অনুযায়ী সব page এর ডাটা ----- */
+            if ($act === 'export') {
+                if (!$canExport) { hz_json(['ok' => false, 'msg' => 'আপনার export করার অনুমতি নেই।']); }
+                if (!class_exists('ZipArchive')) { hz_json(['ok' => false, 'msg' => 'সার্ভারে PHP zip extension চালু নেই।']); }
+
+                $select = implode(', ', array_merge(['id'], array_keys($fields), ['created_at']));
+                $rows = hz_all(hz_q($db, "SELECT $select FROM hifz_applications$w ORDER BY id ASC", $params));
+                if (!$rows) { hz_json(['ok' => false, 'msg' => 'Export করার মতো কোনো আবেদন নেই।']); }
+
+                $headers = array_merge(['আবেদন নং'], array_values($fields), ['জমার সময়']);
+                $widths  = [10, 24, 22, 22, 14, 34, 30, 16, 22, 18, 22, 22, 20];
+                hz_json(['ok' => true,
+                         'file' => base64_encode(hz_xlsx($headers, $widths, $rows)),
+                         'name' => 'hifz_applications_' . date('Y-m-d') . '.xlsx',
+                         'msg'  => count($rows) . ' টি আবেদন export হয়েছে।']);
+            }
 
             $count = hz_all(hz_q($db, "SELECT COUNT(*) AS c FROM hifz_applications$w", $params));
             $total = (int) $count[0]['c'];
@@ -218,6 +326,11 @@ $lbl = 'block text-[11px] font-bold uppercase text-slate-500 mb-1';
             <h2 class="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight">Application Management</h2>
             <p class="text-xs text-slate-500 mt-0.5">হিফজুল কুরআন প্রতিযোগিতার আবেদনসমূহ</p>
         </div>
+        <?php if ($canExport) { ?>
+            <button type="button" id="hzExport" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white rounded-xl text-xs font-semibold">
+                <i class="fa-solid fa-file-excel mr-1.5"></i>Export Excel
+            </button>
+        <?php } ?>
         <?php if (!$canEdit) { ?>
             <span class="px-3 py-2 rounded-xl bg-slate-100 text-slate-500 text-[11px] font-bold"><i class="fa-solid fa-eye mr-1.5"></i>View only</span>
         <?php } ?>
@@ -447,6 +560,29 @@ $lbl = 'block text-[11px] font-bold uppercase text-slate-500 mb-1';
 
     function search() { state.pg = 1; load(); }
 
+    /* ---------- Excel Export ---------- */
+    function download(base64, name) {
+        var bin = atob(base64), bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
+        var link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+    }
+
+    function exportExcel() {
+        var b = $('hzExport');
+        b.disabled = true;
+        fetch(url('export', { q: $('hzSearch').value.trim(), by: $('hzBy').value }), { credentials: 'same-origin', cache: 'no-store' })
+            .then(readJson)
+            .then(function (d) { if (d.ok) { download(d.file, d.name); } toast(d.msg, d.ok); })
+            .catch(function (err) { toast(err.message, false); })
+            .then(function () { b.disabled = false; });
+    }
+
     /* ---------- মডাল ---------- */
     function showModal(show) {
         $('hzModal').classList.toggle('hidden', !show);
@@ -490,6 +626,7 @@ $lbl = 'block text-[11px] font-bold uppercase text-slate-500 mb-1';
     });
 
     /* ---------- Events ---------- */
+    if ($('hzExport')) { $('hzExport').addEventListener('click', exportExcel); }
     $('hzSearch').addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 300); });
     $('hzSearch').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); search(); } });
     $('hzBtn').addEventListener('click', search);
