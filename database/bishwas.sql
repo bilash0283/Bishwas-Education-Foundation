@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Oct 13, 2026 at 08:32 AM
+-- Generation Time: Dec 26, 2026 at 07:53 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -174,7 +174,8 @@ INSERT INTO `contact_comments` (`id`, `contact_id`, `user_id`, `comment`, `statu
 (1, 8, 6, 'this is test', 'In Progress', 0, '', '2026-10-12 11:50:20'),
 (2, 7, 6, 'sfsfsfsf', 'In Progress', 0, 'Server could not send the mail (check webmail / SPF settings)', '2026-10-12 11:50:44'),
 (3, 7, 6, 'fsfsfsf', 'Replied', 0, '', '2026-10-12 11:51:17'),
-(4, 6, 6, 'Assigned to: All Volunteers', 'New', 0, '', '2026-10-12 11:52:09');
+(4, 6, 6, 'Assigned to: All Volunteers', 'New', 0, '', '2026-10-12 11:52:09'),
+(5, 6, 6, 'Status changed to Replied', 'Replied', 0, '', '2026-11-09 08:47:46');
 
 -- --------------------------------------------------------
 
@@ -204,7 +205,7 @@ INSERT INTO `contact_messages` (`id`, `name`, `email`, `phone`, `subject`, `mess
 (3, 'Bilash Kumar', 'bilash@gmail.com', '43353453453', 'zakat', 'fsdfsfsfsf', '2026-09-05 08:17:25', NULL, 'New'),
 (4, 'Gokul', 'gokul@gmail.com', '0173425783', 'other', 'I am related this name of success', '2026-09-06 09:55:53', NULL, 'New'),
 (5, 'Gokul', 'gokul@gmail.com', '0173425783', 'other', 'I am related this name of success', '2026-09-06 09:58:18', NULL, 'New'),
-(6, 'referf', 'fef@gmail.com', '3455345', 'donation', 'rr33r3', '2026-09-08 06:30:22', 0, 'New'),
+(6, 'referf', 'fef@gmail.com', '3455345', 'donation', 'rr33r3', '2026-09-08 06:30:22', 0, 'Replied'),
 (7, 'fsdfsf', 'fsfsfs@gmail.com', '4324234234', 'other', 'rwerwer', '2026-09-09 05:07:54', NULL, 'Replied'),
 (8, 'Timothy Roberson', 'zumakof@mailinator.com', '+1 (659) 653-7154', 'zakat', 'Eos incidunt ut cum', '2026-10-10 06:21:44', NULL, 'In Progress');
 
@@ -263,17 +264,12 @@ CREATE TABLE `donations` (
 --
 
 INSERT INTO `donations` (`id`, `donor_id`, `type`, `name`, `email`, `phone`, `amount`, `donation_type`, `fund`, `payment_method`, `transaction_id`, `payment_status`, `donation_date`, `admin_note`, `receipt`, `created_at`, `updated_at`) VALUES
-(4, NULL, 'Public', 'Abel Hoffman', 'riwemive@mailinator.com', '+1 (469) 619-2641', 51, 'General', 'General Fund', 'Nagad', 'Aspernatur velit com', 'Failed', '2026-09-12', '', '1789215427_2331.png', '2026-09-12 12:17:07', '2026-10-04 06:36:42'),
-(6, 82, '', 'Drake Kline', 'binimurop@mailinator.com', '+1 (714) 299-9814', 26, 'Rerum eiusmod ut sit', 'Omnis ea esse conse', 'Dolore esse eum mini', 'Est eveniet quia ut', 'Rejected', '2005-11-01', 'Vero occaecat fugit', 'Nostrud dolore verit', '2026-10-01 11:59:50', '2026-10-04 06:34:22'),
-(7, NULL, 'Public', 'Porter Jensen', 'qywin@mailinator.com', '+1 (822) 309-4316', 5000, 'General', 'General Fund', 'Nagad', 'Eaque sit natus qui', 'Pending', '2026-10-03', NULL, '1791010912_5108.png', '2026-10-03 07:01:52', '2026-10-03 07:01:52'),
-(8, 2, 'Member', 'Unity Buchanan', 'picyvyzo@mailinator.com', '01786588675', 23434, 'Monthly', 'General Fund', 'Rocket', '', 'Paid', '2026-06-03', 'sfsfsf', '', '2026-10-03 11:14:36', '2026-10-06 06:35:43'),
-(9, 1, 'Member', 'Kenneth Andrews', 'admin@gmail.com', '01709897865', 444, 'Zakat', 'General Fund', 'Nagod', '5353535', 'Pending', '2026-10-03', 'etetete', '', '2026-10-03 11:15:43', '2026-10-04 06:34:09'),
-(11, 2, 'Member', 'Unity Buchanan', 'picyvyzo@mailinator.com', '01786588675', 80, 'General', 'General Fund', 'Cash', 'Itaque occaecat nisi', 'Paid', '2026-05-24', 'Fuga Provident ani', '', '2026-10-03 11:20:32', '2026-10-06 06:35:52'),
 (12, 3, 'Member', 'Christen Davenport', 'tafu@mailinator.com', '01689786567', 66, 'General', 'নিয়মিত অনুদান তহবিল', 'SureCash', 'Id nemo unde ullamco', 'Pending', '2026-10-04', 'Aut cupidatat cupida', '', '2026-10-03 11:20:50', '2026-10-04 06:57:02'),
-(13, 2, 'Member', 'Unity Buchanan', 'picyvyzo@mailinator.com', '01786588675', 91, 'Monthly', 'সাধারণ তহবিল', 'Upay', 'ggggggggggggggggg', 'Pending', '2026-01-03', 'Alias modi suscipit', '1791026947_9584.png', '2026-10-03 11:29:07', '2026-10-06 06:34:12'),
+(13, 2, 'Member', 'Unity Buchanan', 'picyvyzo@mailinator.com', '01786588675', 91, 'Monthly', 'সাধারণ তহবিল', 'Upay', 'ggggggggggggggggg', 'Paid', '2026-01-03', 'Alias modi suscipit', '1791026947_9584.png', '2026-10-03 11:29:07', '2026-11-09 06:36:56'),
 (21, 9, 'Member', 'Reece Cotton', 'xenimiw@mailinator.com', '01784675345', 5000, 'Monthly', 'সাধারণ তহবিল', 'Bank', 'Nam repudiandae vita', 'Pending', '2015-09-24', 'Sint sint quis vel d', '', '2026-10-04 10:17:36', '2026-10-04 10:18:48'),
 (24, 19, 'Member', 'Ezra Garrison', 'qefa@mailinator.com', '01677865434', 5000, 'General', 'নিয়মিত অনুদান তহবিল', 'Cash', '', 'Rejected', '2026-10-09', '', '', '2026-10-09 19:56:34', '2026-10-09 20:04:52'),
-(25, 15, 'Member', 'Duncan Moody', 'noxek@mailinator.com', '01787678767', 2000, 'General', 'সাধারণ অনুদান', 'Cash', '', 'Pending', '2026-10-09', '', '', '2026-10-09 20:03:05', '2026-10-09 20:03:05');
+(25, 15, 'Member', 'Duncan Moody', 'noxek@mailinator.com', '01787678767', 2000, 'General', 'সাধারণ অনুদান', 'Cash', '', 'Pending', '2026-10-09', '', '', '2026-10-09 20:03:05', '2026-10-09 20:03:05'),
+(26, NULL, 'Public', 'Modon', 'rope@mailinator.com', '+1 (796) 495-9893', 82, 'General', 'সাধারণ অনুদান', 'Bank Transfer', 'Hic dolor quo aliqui', 'Pending', '2026-11-15', NULL, '1794734627_9543.png', '2026-11-15 09:23:47', '2026-11-15 09:23:47');
 
 -- --------------------------------------------------------
 
@@ -456,6 +452,36 @@ INSERT INTO `hero_settings` (`id`, `badge_text`, `heading_title`, `heading_highl
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `hifz_applications`
+--
+
+CREATE TABLE `hifz_applications` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `participant_name` varchar(150) NOT NULL,
+  `father_name` varchar(150) NOT NULL,
+  `mother_name` varchar(150) NOT NULL,
+  `date_of_birth` date NOT NULL,
+  `address` varchar(255) NOT NULL,
+  `institution_name` varchar(200) NOT NULL,
+  `bkash_number` varchar(11) NOT NULL,
+  `authority_name` varchar(150) NOT NULL,
+  `authority_mobile` varchar(11) NOT NULL,
+  `authority_signature` varchar(150) NOT NULL,
+  `participant_signature` varchar(150) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `hifz_applications`
+--
+
+INSERT INTO `hifz_applications` (`id`, `participant_name`, `father_name`, `mother_name`, `date_of_birth`, `address`, `institution_name`, `bkash_number`, `authority_name`, `authority_mobile`, `authority_signature`, `participant_signature`, `created_at`) VALUES
+(2, 'Roary Reese', 'Seth Roberts', 'Emerald Newton', '2000-04-03', 'Odit a ea velit consequatur sunt sequi', 'Zia Mooney', '01786564532', 'Gillian Dickerson', '01786564532', 'Eius autem quis aute doloremque vel eaque irure blanditiis iure ea laborum Fugit duis aut atque sed dolores', 'Beatae mollitia fuga Molestiae qui rem quo non sint earum rerum', '2026-12-22 07:13:26'),
+(3, 'Korim', 'Jescie Soto', 'Tatyana Hooper', '2025-08-30', 'Natus quo iste proident esse sed', 'Brenden Baird', '01786564532', 'Belle Cummings', '01786564532', 'Quis ad amet dolor vel et enim neque laborum repellendus Est cumque sapiente non consequat Lorem', 'Totam sint excepteur sint vel adipisci nihil delectus aut cupidatat', '2026-12-22 07:21:11');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `inventory_categories`
 --
 
@@ -476,7 +502,7 @@ INSERT INTO `inventory_categories` (`id`, `name`, `created_at`) VALUES
 (4, 'Education Materials', '2026-10-06 11:21:01'),
 (5, 'Office Supplies', '2026-10-06 11:21:01'),
 (6, 'Equipment & Tools', '2026-10-06 11:21:01'),
-(7, 'Other', '2026-10-06 11:21:01');
+(8, 'Others', '2026-11-15 08:38:34');
 
 -- --------------------------------------------------------
 
@@ -506,7 +532,7 @@ CREATE TABLE `inventory_items` (
 --
 
 INSERT INTO `inventory_items` (`id`, `category_id`, `name`, `sku`, `description`, `image`, `unit`, `quantity`, `min_stock`, `unit_price`, `location`, `supplier`, `created_at`, `updated_at`) VALUES
-(2, 1, 'fsdfs', 'fsf', 'fsfsf', '', 'pcs', 232.00, 5.00, 37.00, 'sfdfsf', 'fsdf', '2026-10-06 12:02:40', '2026-10-06 12:02:40');
+(2, 1, 'food', 'fsf', 'fsfsf', '', 'pcs', 232.00, 5.00, 37.00, 'sfdfsf', 'fsdf', '2026-10-06 12:02:40', '2026-11-09 10:03:03');
 
 -- --------------------------------------------------------
 
@@ -563,7 +589,8 @@ CREATE TABLE `meetings` (
 --
 
 INSERT INTO `meetings` (`id`, `meeting_no`, `title`, `agenda`, `category`, `meeting_date`, `start_time`, `end_time`, `mtype`, `link`, `address`, `organizer`, `audience`, `status`, `minutes`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 'MTG-2026-00001', 'this is title', 'title one \r\ntitle two', 'Annual General Meeting', '2026-10-16', '15:29:00', '17:32:00', 'Offline', '', 'Gulshan - 1', 'Bilash Kumar', 'Admin,General Member,Associate Member,Life Member,Volunteer Member', 'Completed', 'this is  test description', 6, 6, '2026-10-07 07:30:01', '2026-10-07 07:31:50');
+(1, 'MTG-2026-00001', 'this is title', 'title one \r\ntitle two', 'Annual General Meeting', '2026-10-16', '15:29:00', '17:32:00', 'Offline', '', 'Gulshan - 1', 'Bilash Kumar', 'Admin,General Member,Associate Member,Life Member,Volunteer Member', 'Completed', 'this is  test description', 6, 6, '2026-10-07 07:30:01', '2026-10-07 07:31:50'),
+(2, 'MTG-2026-00002', 'this is test two meeting', 'this is test meeting', 'General', '2026-11-09', '15:20:00', '15:21:00', 'Offline', '', 'Bilash House , Ramnagor , Manda Naogaon', 'Bilash', 'Admin,General Member,Associate Member,Life Member,Volunteer Member', 'Ongoing', 'this is test meeting', 6, NULL, '2026-11-09 09:19:03', '2026-11-09 09:19:03');
 
 -- --------------------------------------------------------
 
@@ -577,13 +604,6 @@ CREATE TABLE `meeting_editors` (
   `granted_by` int(11) DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `meeting_editors`
---
-
-INSERT INTO `meeting_editors` (`id`, `user_id`, `granted_by`, `created_at`) VALUES
-(1, 15, 6, '2026-10-07 07:27:17');
 
 -- --------------------------------------------------------
 
@@ -619,7 +639,7 @@ CREATE TABLE `notices` (
 --
 
 INSERT INTO `notices` (`id`, `ref_no`, `title`, `recipient`, `body`, `category`, `priority`, `audience`, `signatory_name`, `signatory_title`, `contact`, `attachment`, `is_pinned`, `status`, `publish_date`, `expire_date`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(2, 'NTC-2026-00002', 'fffffffffffff', 'fffffffffffff', 'ffffffffffffffffffffff', 'General', 'Urgent', 'Admin,General Member,Associate Member,Life Member,Volunteer Member', 'fffffff', 'ffffffffff', 'ffffffffffff', '', 0, 'Published', '2026-10-12', '2026-10-15', 6, NULL, '2026-10-12 05:18:28', '2026-10-12 05:18:28');
+(3, 'NTC-2026-00003', 'this is test notice', 'this is test notice', 'this is test notice', 'General', 'Important', 'Admin,General Member,Life Member,Volunteer Member', '', '', '', '', 0, 'Published', '2026-12-07', '2026-12-25', 22, NULL, '2026-12-07 10:25:56', '2026-12-07 10:25:56');
 
 -- --------------------------------------------------------
 
@@ -634,13 +654,24 @@ CREATE TABLE `notice_editors` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- --------------------------------------------------------
+
 --
--- Dumping data for table `notice_editors`
+-- Table structure for table `password_resets`
 --
 
-INSERT INTO `notice_editors` (`id`, `user_id`, `granted_by`, `created_at`) VALUES
-(11, 15, 6, '2026-10-12 05:41:18'),
-(12, 10, 6, '2026-10-12 05:41:18');
+CREATE TABLE `password_resets` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `email` varchar(190) NOT NULL,
+  `otp_hash` varchar(64) NOT NULL,
+  `attempts` tinyint(4) NOT NULL DEFAULT 0,
+  `verified` tinyint(1) NOT NULL DEFAULT 0,
+  `used` tinyint(1) NOT NULL DEFAULT 0,
+  `expires_at` int(11) NOT NULL,
+  `created_at` int(11) NOT NULL,
+  `ip` varchar(45) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -748,7 +779,7 @@ CREATE TABLE `tasks` (
 --
 
 INSERT INTO `tasks` (`id`, `title`, `description`, `project_id`, `priority`, `status`, `progress`, `start_date`, `due_date`, `created_by`, `completed_at`, `created_at`, `updated_at`) VALUES
-(1, 'most', 'descrpiont', 5, 'Medium', 'In Review', 45, '2026-10-06', '2026-10-31', 6, NULL, '2026-10-06 11:44:01', '2026-10-08 05:34:07');
+(1, 'most', 'descrpiont', 5, 'Medium', 'Completed', 100, '2026-10-06', '2026-10-31', 6, '2026-11-16 12:45:16', '2026-10-06 11:44:01', '2026-11-16 06:45:16');
 
 -- --------------------------------------------------------
 
@@ -794,7 +825,9 @@ INSERT INTO `task_updates` (`id`, `task_id`, `user_id`, `status`, `progress`, `n
 (1, 1, 6, 'To Do', 0, 'Task created', '2026-10-06 11:44:01'),
 (3, 1, 15, 'To Do', 30, 'first step done', '2026-10-06 11:52:37'),
 (4, 1, 6, 'In Progress', 30, '', '2026-10-06 11:53:35'),
-(5, 1, 15, 'In Review', 45, '', '2026-10-08 05:34:07');
+(5, 1, 15, 'In Review', 45, '', '2026-10-08 05:34:07'),
+(6, 1, 6, 'In Review', 100, '', '2026-11-16 06:44:29'),
+(7, 1, 6, 'Completed', 100, '', '2026-11-16 06:45:16');
 
 -- --------------------------------------------------------
 
@@ -818,7 +851,9 @@ CREATE TABLE `terms_conditions` (
 --
 
 INSERT INTO `terms_conditions` (`id`, `title`, `content`, `status`, `sort_order`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 'this is short title', 'this this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test descriptionthis this test description', 'Active', 1, 6, '2026-10-07 08:41:51', '2026-10-11 17:57:55');
+(1, 'this is short title', 'this is first condation', 'Active', 1, 6, '2026-10-07 08:41:51', '2026-11-15 08:36:04'),
+(2, 'this is secend condation', 'this is secend condation', 'Inactive', 2, 6, '2026-11-15 08:36:30', '2026-11-15 08:37:27'),
+(3, 'this is therd condation  title', 'this is therd condation description', 'Active', 3, 6, '2026-11-15 08:37:17', '2026-11-15 08:37:17');
 
 -- --------------------------------------------------------
 
@@ -834,6 +869,7 @@ CREATE TABLE `users` (
   `father_husband_name` varchar(150) NOT NULL DEFAULT '',
   `dob` date DEFAULT NULL,
   `gender` varchar(20) NOT NULL DEFAULT '',
+  `designation` varchar(200) DEFAULT NULL,
   `id_type` varchar(30) DEFAULT NULL,
   `id_number` varchar(50) DEFAULT NULL,
   `qualification` varchar(150) DEFAULT NULL,
@@ -842,7 +878,7 @@ CREATE TABLE `users` (
   `present_address` text DEFAULT NULL,
   `permanent_address` text DEFAULT NULL,
   `other_info` varchar(255) DEFAULT NULL,
-  `user_type` enum('Admin','General Member','Associate Member','Life Member','Volunteer Member') DEFAULT 'General Member',
+  `user_type` enum('Admin','General Member','Executive Member','Life Member','Volunteer Member') DEFAULT 'General Member',
   `status` enum('Active','Pending') NOT NULL DEFAULT 'Pending',
   `password` varchar(32) NOT NULL DEFAULT '827ccb0eea8a706c4c34a16891f84e7b',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
@@ -852,17 +888,20 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `photo`, `member_name`, `mother_name`, `father_husband_name`, `dob`, `gender`, `id_type`, `id_number`, `qualification`, `mobile_no`, `email`, `present_address`, `permanent_address`, `other_info`, `user_type`, `status`, `password`, `created_at`) VALUES
-(6, '', 'Admin User', 'Brenna Hewitt', 'Wylie Caldwell', '2018-09-28', 'Female', 'Birth Certificate', '798', 'Aliquam sapiente cor', '01787675644', 'admin@gmail.com', 'Ut perspiciatis con', 'Reprehenderit qui a', 'Sed dolore quae vero', 'Admin', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 07:44:33'),
-(8, '', 'Kenneth Pierce', 'Amanda Savage', 'Dale Rodriquez', '1979-04-03', 'Female', 'NID', '940', 'Molestiae voluptate', '01787665645', 'fukuc@mailinator.com', 'Cupiditate itaque om', 'Repellendus Sunt re', 'Est et ipsam ea quo', 'Associate Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 07:49:08'),
-(9, '', 'Reece Cotton', 'Macaulay Sampson', 'Hector Sellers', '2025-06-22', 'Other', 'Birth Certificate', '195', 'Cumque laudantium a', '01784675345', 'xenimiw@mailinator.com', 'Tempore id atque a', 'Sit culpa ut volupta', 'Facere magna placeat', 'Life Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 07:49:27'),
-(10, '', 'Isaac Guy', 'Sasha Slater', 'Keane Tanner', '1997-12-28', 'Male', 'NID', '169', 'Fugiat molestiae sa', '01784675365', 'qybazome@mailinator.com', 'Animi fugiat mollit', 'Soluta ea asperiores', 'Rerum aliquid aute b', 'Volunteer Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 07:49:43'),
-(13, '', 'Ira Lindsey', 'Nasim Wheeler', 'Henry Zamora', '1989-01-08', 'Male', 'NID', '495', 'Voluptas reprehender', '01785575345', 'wanor@mailinator.com', 'Atque est deserunt v', 'Cum ea in dolores in', 'Explicabo Deleniti', 'General Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 09:56:56'),
-(15, '', 'Duncan Moody', 'Noble Bernard', 'Destiny Whitehead', '2011-11-03', 'Female', 'Passport', '841', 'Voluptas hic totam i', '01787678767', 'noxek@mailinator.com', 'Ea enim et placeat', 'Doloribus dolor ggggggggggggg', 'Voluptates autem eos', 'Volunteer Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 12:00:17'),
-(16, '', 'Stone Mitchell', 'Germaine Dickerson', 'Erasmus Wright', '1994-10-24', 'Other', 'Passport', '865', 'Recusandae Voluptat', '01786787656', 'byhy@mailinator.com', 'Voluptas et voluptas', 'In odio obcaecati ac', 'Officiis suscipit en', 'Life Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-07 09:53:35'),
-(17, '', 'Rhea Hutchinson', 'Colt Riggs', 'Molly Allen', '1988-10-18', 'Female', 'NID', '327', 'Nam aut ad veritatis', '01789786754', 'zexutesu@mailinator.com', 'Quod sed nostrud quo', 'Aut voluptatibus dol', 'Ullamco minim rerum', 'General Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-07 09:57:48'),
-(18, 'mem_1791459160_5151.png', 'Alisa Hawkins', 'Naomi Webb', 'Hope Bass', '1977-05-13', 'Female', 'Passport', '630', 'Nesciunt quis sunt', '01786787644', 'suvigygexy@mailinator.com', 'Nihil doloremque exp', 'Sapiente sint harum', 'Nihil quia libero ex', 'Life Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-07 10:18:35'),
-(19, '', 'Ezra Garrison', 'Justin Ruiz', 'Xavier Gomez', '1977-02-25', 'Female', 'Passport', '92', 'Cillum vel facere ex', '01677865434', 'qefa@mailinator.com', 'Sunt nulla sint aliq', 'Consequatur quibusda', 'Sunt aut ea vel exce', 'Associate Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-08 07:01:55');
+INSERT INTO `users` (`id`, `photo`, `member_name`, `mother_name`, `father_husband_name`, `dob`, `gender`, `designation`, `id_type`, `id_number`, `qualification`, `mobile_no`, `email`, `present_address`, `permanent_address`, `other_info`, `user_type`, `status`, `password`, `created_at`) VALUES
+(6, '', 'Admin User', 'Brenna Hewitt', 'Wylie Caldwell', '2018-09-28', 'Female', 'Admin', 'Birth Certificate', '798', 'Aliquam sapiente cor', '01787675644', 'admin@gmail.com', 'Ut perspiciatis con', 'Reprehenderit qui a', 'Sed dolore quae vero', 'Admin', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 07:44:33'),
+(9, '', 'Reece Cotton', 'Macaulay Sampson', 'Hector Sellers', '2025-06-22', 'Other', NULL, 'Birth Certificate', '195', 'Cumque laudantium a', '01784675345', 'xenimiw@mailinator.com', 'Tempore id atque a', 'Sit culpa ut volupta', 'Facere magna placeat', 'Life Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 07:49:27'),
+(10, '', 'Isaac Guy', 'Sasha Slater', 'Keane Tanner', '1997-12-28', 'Male', NULL, 'NID', '169', 'Fugiat molestiae sa', '01784675365', 'qybazome@mailinator.com', 'Animi fugiat mollit', 'Soluta ea asperiores', 'Rerum aliquid aute b', 'Volunteer Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 07:49:43'),
+(13, '', 'Ira Lindsey', 'Nasim Wheeler', 'Henry Zamora', '1989-01-08', 'Male', NULL, 'NID', '495', 'Voluptas reprehender', '01785575345', 'wanor@mailinator.com', 'Atque est deserunt v', 'Cum ea in dolores in', 'Explicabo Deleniti', 'General Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 09:56:56'),
+(15, 'mem_1796638855_3627.jpg', 'Duncan Moody', 'Noble Bernard', 'Destiny Whitehead', '2011-11-03', 'Female', NULL, 'Passport', '841', 'Voluptas hic totam i', '01787678767', 'noxek@mailinator.com', 'Ea enim et placeat', 'Doloribus dolor ggggggggggggg', 'Voluptates autem eos', 'Volunteer Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-04 12:00:17'),
+(16, '', 'Stone Mitchell', 'Germaine Dickerson', 'Erasmus Wright', '1994-10-24', 'Other', NULL, 'Passport', '865', 'Recusandae Voluptat', '01786787656', 'byhy@mailinator.com', 'Voluptas et voluptas', 'In odio obcaecati ac', 'Officiis suscipit en', 'Life Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-07 09:53:35'),
+(17, '', 'Rhea Hutchinson', 'Colt Riggs', 'Molly Allen', '1988-10-18', 'Female', NULL, 'NID', '327', 'Nam aut ad veritatis', '01789786754', 'zexutesu@mailinator.com', 'Quod sed nostrud quo', 'Aut voluptatibus dol', 'Ullamco minim rerum', 'General Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-07 09:57:48'),
+(18, 'mem_1791459160_5151.png', 'Alisa Hawkins', 'Naomi Webb', 'Hope Bass', '1977-05-13', 'Female', NULL, 'Passport', '630', 'Nesciunt quis sunt', '01786787644', 'suvigygexy@mailinator.com', 'Nihil doloremque exp', 'Sapiente sint harum', 'Nihil quia libero ex', 'Life Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-10-07 10:18:35'),
+(20, '', 'Mary Brown', 'Britanney Bauer', 'Aidan Neal', '1971-08-08', 'Male', NULL, 'NID', '704', 'Fugiat fugiat quis', '01786756754', 'tedil56826@digeros.com', 'Fugit debitis vel d', 'Impedit doloremque', 'Ullamco quae quia et', 'Volunteer Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-11-02 09:50:04'),
+(22, '', 'Portia Oneill', 'Bruno Best', 'Aubrey Mack', '1976-10-07', 'Male', NULL, 'NID', '959', 'Ut magni et consequa', '01767876576', 'ex@gmail.com', 'Dolorem et sapiente', 'In esse itaque ut en', 'Voluptates incidunt', 'Executive Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-12-07 07:57:39'),
+(23, '', 'this is name', 'sfsf', 'sfdsf', '2026-12-17', 'Female', 'GOLD', 'Passport', '423423424', 'ggg', '01787676754', 'md@gmail.com', 'sdfsfs', 'sfsfs', 'sfsfs', 'Executive Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-12-07 10:39:31'),
+(24, '', 'Maggie Hunt', 'Wyatt Vargas', 'Rinah Duncan', '2005-09-10', 'Other', 'CEO', 'Passport', '899', 'Elit labore fugit', '01767545634', 'qowa@mailinator.com', 'Eiusmod molestiae es', 'Dolore necessitatibu', 'Est dolor enim reici', 'General Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-12-08 07:07:27'),
+(25, '', 'Lester Pollard', 'Ella Finley', 'Dominic Oliver', '2026-01-01', 'Male', 'CEO', 'Passport', '205', 'Et suscipit aut temp', '01767564321', 'cagiles@mailinator.com', 'Illo non nisi sequi', 'Officia quia eligend', 'Est nostrum dolor ex', 'Executive Member', 'Active', '827ccb0eea8a706c4c34a16891f84e7b', '2026-12-08 07:42:18');
 
 -- --------------------------------------------------------
 
@@ -994,6 +1033,13 @@ ALTER TABLE `hero_settings`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `hifz_applications`
+--
+ALTER TABLE `hifz_applications`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uniq_applicant` (`participant_name`,`father_name`,`date_of_birth`);
+
+--
 -- Indexes for table `inventory_categories`
 --
 ALTER TABLE `inventory_categories`
@@ -1046,6 +1092,13 @@ ALTER TABLE `notices`
 ALTER TABLE `notice_editors`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `uq_user` (`user_id`);
+
+--
+-- Indexes for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `email` (`email`);
 
 --
 -- Indexes for table `portal_settings`
@@ -1131,7 +1184,7 @@ ALTER TABLE `activities`
 -- AUTO_INCREMENT for table `blogs`
 --
 ALTER TABLE `blogs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `certificates`
@@ -1143,13 +1196,13 @@ ALTER TABLE `certificates`
 -- AUTO_INCREMENT for table `contact_comments`
 --
 ALTER TABLE `contact_comments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `contact_messages`
 --
 ALTER TABLE `contact_messages`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `contact_settings`
@@ -1161,7 +1214,7 @@ ALTER TABLE `contact_settings`
 -- AUTO_INCREMENT for table `donations`
 --
 ALTER TABLE `donations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `donation_sectors`
@@ -1200,10 +1253,16 @@ ALTER TABLE `hero_settings`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
+-- AUTO_INCREMENT for table `hifz_applications`
+--
+ALTER TABLE `hifz_applications`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- AUTO_INCREMENT for table `inventory_categories`
 --
 ALTER TABLE `inventory_categories`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `inventory_items`
@@ -1221,7 +1280,7 @@ ALTER TABLE `inventory_movements`
 -- AUTO_INCREMENT for table `meetings`
 --
 ALTER TABLE `meetings`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `meeting_editors`
@@ -1233,13 +1292,19 @@ ALTER TABLE `meeting_editors`
 -- AUTO_INCREMENT for table `notices`
 --
 ALTER TABLE `notices`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `notice_editors`
 --
 ALTER TABLE `notice_editors`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `service_recipients`
@@ -1263,19 +1328,19 @@ ALTER TABLE `task_assignees`
 -- AUTO_INCREMENT for table `task_updates`
 --
 ALTER TABLE `task_updates`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `terms_conditions`
 --
 ALTER TABLE `terms_conditions`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `volunteer_cta_settings`
